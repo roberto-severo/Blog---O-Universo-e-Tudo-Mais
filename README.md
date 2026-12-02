@@ -5,7 +5,10 @@ Blog sobre memórias, ideias, o universo e tudo mais. Crônicas do cotidiano pas
 ## Onde está cada coisa
 
 - `site/index.html`: a página do blog, como está publicada no Claude (visual noir, preto e branco).
-- `site/img/`: as fotografias célebres que a capa sorteia a cada visita. São sete fotos de domínio público da coleção aberta do Getty Museum: Dorothea Lange, Eadweard Muybridge, Timothy O'Sullivan, Felice Beato, Adolphe Braun, Peter Henry Emerson e Fedele Azari.
+- `site/img/`: as 27 imagens célebres que a capa sorteia (sem repetir até mostrar todas), todas de domínio público e convertidas para preto e branco:
+  - Fotografias da coleção aberta do Getty Museum: Dorothea Lange, Eadweard Muybridge, Timothy O'Sullivan, Felice Beato, Adolphe Braun, Peter Henry Emerson e Fedele Azari.
+  - Pinturas: Leonardo da Vinci (Mona Lisa, A última ceia, Dama com arminho), Michelangelo, Caspar David Friedrich, Bruegel, Caravaggio (duas), Jacques-Louis David, Velázquez, Fragonard, Monet, Arcimboldo, Waterhouse, Van Gogh, Munch, Hokusai e Turner.
+  - Outras: retrato de Grace Hopper (Marinha dos EUA) e o Campo Profundo do Hubble (NASA).
 - `posts/`: cópia das crônicas, um arquivo Markdown por texto, com título, assunto e data no cabeçalho.
 
 ## Como funciona hoje

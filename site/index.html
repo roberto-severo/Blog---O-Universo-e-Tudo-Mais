@@ -35,7 +35,7 @@ mark{background:#f6e9a8;color:#0a0a0a;padding:0 .12em}
 .stamp{display:block;max-width:30em;border-top:1px solid #fafafa;padding-top:10px;font:500 14px/1.4 Manrope,sans-serif;color:#bdbdbd}
 .photo{margin:0;display:grid;gap:14px;justify-items:end;padding:14px 12px 0}
 .frame{position:relative;overflow:hidden;width:100%;max-height:460px;background:#000;aspect-ratio:4/3;}
-.baroque{position:relative;width:100%;padding:clamp(14px,2.2vw,22px);background:linear-gradient(135deg,#6e4b12,#e8c770 22%,#9a6e22 45%,#f3dc8e 62%,#7a5517 82%,#d4ad52);box-shadow:inset 0 0 0 2px #2b1c05,inset 0 0 0 4px #f3dc8e,inset 0 0 0 6px #6b4a12,0 18px 36px -14px rgba(0,0,0,.95),0 0 0 1px #2b1c05}
+.baroque{position:relative;width:fit-content;max-width:100%;transition:width .6s ease;padding:clamp(14px,2.2vw,22px);background:linear-gradient(135deg,#6e4b12,#e8c770 22%,#9a6e22 45%,#f3dc8e 62%,#7a5517 82%,#d4ad52);box-shadow:inset 0 0 0 2px #2b1c05,inset 0 0 0 4px #f3dc8e,inset 0 0 0 6px #6b4a12,0 18px 36px -14px rgba(0,0,0,.95),0 0 0 1px #2b1c05}
 .baroque::before{content:"";position:absolute;inset:clamp(6px,1vw,9px);border:3px dotted #fff0b0;opacity:.75;pointer-events:none}
 .baroque .frame{box-shadow:0 0 0 2px #2b1c05,0 0 0 4px #e3c066,0 0 0 5px #3a2706}
 .orn{position:absolute;width:clamp(44px,6vw,70px);height:clamp(44px,6vw,70px);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 70 70%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff1b8%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23d9ad4a%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%238a6018%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e6c56a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%225.0%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%225.0%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%226.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%221.05%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%226.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%221.05%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M6 6 L30 14 C24 18 18 24 14 30 Z%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 8 L22 18 M8 8 L18 22 M8 8 L21 21%22 stroke=%22%235a3d0c%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2262%22 cy=%2210%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2210%22 cy=%2262%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2244%22 cy=%2244%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:2}
@@ -63,7 +63,7 @@ html,body{height:100%}
 body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
 .top,.tagband,.cover{position:static;flex:none}
 .cover{padding-block:clamp(12px,2.5vh,32px)}
-.frame{aspect-ratio:auto!important;height:clamp(90px,28vh,300px);max-height:none!important}
+.frame{aspect-ratio:auto!important;--fh:clamp(90px,28vh,300px);height:var(--fh);width:min(100%,calc(var(--fh) * var(--r,1.4)));max-height:none!important}
 .photo{gap:18px}
 .lede{font-size:clamp(16px,1.9vw,23px);margin-bottom:12px}
 .scroller{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -267,7 +267,27 @@ const PICS=[
  ["beato.jpg","Felice Beato","Barcos no rio, Nagasaki","c. 1865",1024/819],
  ["braun.jpg","Adolphe Braun","Paisagem alpina","1865–1870",1024/484],
  ["emerson.jpg","Peter Henry Emerson","Uma pastoral de março, Suffolk","1888",1024/498],
- ["azari.jpg","Fedele Azari","Avião visto de cima","1914–1929",1024/717]
+ ["azari.jpg","Fedele Azari","Avião visto de cima","1914–1929",1024/717],
+ ["monalisa.jpg","Leonardo da Vinci","Mona Lisa","c. 1503–1519",0.671],
+ ["adao.jpg","Michelangelo","A criação de Adão","c. 1512",2.1786],
+ ["friedrich.jpg","Caspar David Friedrich","Caminhante sobre o mar de névoa","c. 1818",0.781],
+ ["ceia.jpg","Leonardo da Vinci","A última ceia","1495–1498",1.8382],
+ ["babel.jpg","Pieter Bruegel, o Velho","A Torre de Babel","1563",1.3675],
+ ["arminho.jpg","Leonardo da Vinci","Dama com arminho","c. 1489–1491",0.744],
+ ["mateus.jpg","Caravaggio","A vocação de São Mateus","1599–1600",1.046],
+ ["horacios.jpg","Jacques-Louis David","O juramento dos Horácios","1784",1.2903],
+ ["meninas.jpg","Diego Velázquez","As meninas","1656",1.4879],
+ ["balanco.jpg","Jean-Honoré Fragonard","O balanço","1767",0.78],
+ ["parasol.jpg","Claude Monet","Mulher com sombrinha","1875",0.8056],
+ ["arcimboldo.jpg","Giuseppe Arcimboldo","Outono","1573",0.812],
+ ["trapaceiros.jpg","Caravaggio","Os trapaceiros","c. 1594",1.385],
+ ["shalott.jpg","John William Waterhouse","A Dama de Shalott","1888",1.3038],
+ ["noite-estrelada.jpg","Vincent van Gogh","A noite estrelada","1889",1.6],
+ ["grito.jpg","Edvard Munch","O grito","1893",0.785],
+ ["onda.jpg","Katsushika Hokusai","A grande onda de Kanagawa","c. 1831",1.8054],
+ ["minotauro.jpg","J. M. W. Turner","O naufrágio do Minotauro","c. 1810",1.4502],
+ ["hopper.jpg","Marinha dos EUA","Retrato da almirante Grace Hopper","1984",0.8533],
+ ["hubble.jpg","NASA","Campo Profundo do Hubble","1995",1.1468]
 ];
 let picIdx=-1;
 function showPic(){
@@ -281,7 +301,7 @@ function showPic(){
   const [f,who,what,when,ratio]=PICS[i],fr=$("frame"),img=$("pic");
   fr.classList.remove("on");
   setTimeout(()=>{
-    fr.style.aspectRatio=String(ratio);
+    fr.style.aspectRatio=String(ratio);fr.style.setProperty("--r",String(ratio));
     img.alt=what+", de "+who;
     img.onload=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>fr.classList.add("on")));
     img.src="img/"+f;
