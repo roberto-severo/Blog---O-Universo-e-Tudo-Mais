@@ -271,10 +271,13 @@ const PICS=[
 ];
 let picIdx=-1;
 function showPic(){
-  let last=-1;try{last=+(localStorage.getItem("ultimaFoto")??-1)}catch(e){}
-  if(picIdx<0)picIdx=last;
-  let i;do{i=Math.floor(Math.random()*PICS.length)}while(PICS.length>1&&i===picIdx);
-  picIdx=i;try{localStorage.setItem("ultimaFoto",String(i))}catch(e){}
+  /* sacola embaralhada: mostra todas as fotos antes de repetir, sem repetir na virada */
+  let bag=[];try{bag=JSON.parse(localStorage.getItem("sacolaFotos")||"[]")}catch(e){}
+  bag=Array.isArray(bag)?bag.filter(k=>Number.isInteger(k)&&k>=0&&k<PICS.length):[];
+  if(picIdx<0){try{picIdx=+(localStorage.getItem("ultimaFoto")??-1)}catch(e){}}
+  if(!bag.length){bag=PICS.map((_,k)=>k);for(let k=bag.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[bag[k],bag[r]]=[bag[r],bag[k]]}if(bag.length>1&&bag[bag.length-1]===picIdx)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}
+  const i=bag.pop();picIdx=i;
+  try{localStorage.setItem("sacolaFotos",JSON.stringify(bag));localStorage.setItem("ultimaFoto",String(i))}catch(e){}
   const [f,who,what,when,ratio]=PICS[i],fr=$("frame"),img=$("pic");
   fr.classList.remove("on");
   setTimeout(()=>{
