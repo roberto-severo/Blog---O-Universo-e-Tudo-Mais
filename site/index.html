@@ -47,16 +47,17 @@ figcaption b{font-style:normal;font-weight:600;color:#fafafa}
 .tagband{position:sticky;top:var(--topH,96px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:6px}
 .bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
 .scroller{scroll-behavior:smooth}
-@media(min-width:721px) and (min-height:700px){
 html,body{height:100%}
-body{display:flex;flex-direction:column;overflow:hidden}
-.top,.tagband{position:static}
-.cover{padding-block:clamp(18px,2.5vh,32px)}
-.frame{aspect-ratio:auto!important;height:min(30vh,300px);max-height:none}
-.photo{gap:8px}
-.lede{font-size:clamp(18px,1.9vw,23px);margin-bottom:16px}
+body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+.top,.tagband,.cover{position:static;flex:none}
+.cover{padding-block:clamp(12px,2.5vh,32px)}
+.frame{aspect-ratio:auto!important;height:clamp(90px,28vh,300px);max-height:none!important}
+.photo{gap:6px}
+.lede{font-size:clamp(16px,1.9vw,23px);margin-bottom:12px}
 .scroller{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-}
+@media(max-height:760px){.stamp{display:none}.lede{margin-bottom:0}}
+@media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.lede{font-size:15px;line-height:1.45}.stamp{display:none}.frame{height:clamp(80px,18vh,180px)}figcaption{font-size:12px}figcaption .again{display:none}}
+@media(max-width:600px){.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px}.brand{font-size:26px}}
 .tags{display:flex;flex-wrap:wrap;gap:4px 18px}
 button{font:700 15px/1 Manrope,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;padding:11px 16px;min-height:44px;cursor:pointer}
 .tags button{border:0;border-bottom:2px solid transparent;padding:11px 0;font-weight:500;color:var(--soft)}
@@ -93,7 +94,7 @@ textarea{min-height:260px;resize:vertical}
 .err{font:700 14px Manrope,sans-serif;margin:0}
 footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
 @media(max-width:600px){.top .wrap{flex-direction:column;align-items:stretch;gap:10px}.search{flex:none}}
-@media(max-width:720px){.tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tags button{white-space:nowrap;flex:none}.cover .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-height:320px}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tags button{white-space:nowrap;flex:none}.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <nav class="top" aria-label="Menu">
