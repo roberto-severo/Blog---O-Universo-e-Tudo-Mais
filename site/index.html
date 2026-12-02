@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",G
 .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none!important;color:#bdbdbd!important;min-height:36px;padding:6px 10px;font:500 18px/1 Manrope,sans-serif}
 .clear:hover{color:#fff!important}
 .cover{background:#0a0a0a;color:#fafafa;padding-top:2rem;border-bottom:1px solid #2a2a2a}
-mark{background:var(--ink);color:var(--bg);padding:0 .12em}
+mark{background:#f6e9a8;color:#0a0a0a;padding:0 .12em}
 .cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
 .lede{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:28em;margin:0 0 24px;color:#d8d8d8}
 .lede i{color:#fff}
@@ -62,7 +62,8 @@ body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
 button{font:700 15px/1 Manrope,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;padding:11px 16px;min-height:44px;cursor:pointer}
 .tags button{border:0;border-bottom:2px solid transparent;padding:11px 0;font-weight:500;color:var(--soft)}
 .tags button:hover{color:var(--ink)}
-.tags button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.tags button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--c,var(--ink));border-bottom-width:4px;font-weight:700}
+.tags button[data-c]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
 button:not(.tags button):hover{background:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .write{background:var(--ink);color:var(--bg)}
@@ -72,8 +73,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .post{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line);position:relative}
 .post:first-child{padding-top:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 14px Manrope,sans-serif;color:var(--soft);margin-bottom:10px}
-.chip{background:var(--ink);color:var(--bg);padding:3px 9px;font-weight:700}
+.chip{background:var(--c,var(--ink));color:#0a0a0a;padding:3px 9px;font-weight:700}
 .post h2{font:900 clamp(28px,3.8vw,40px)/1.05 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.02em;margin:0 0 16px}
+.post h2 span.hi{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c) 85%,transparent) 62%,color-mix(in srgb,var(--c) 85%,transparent) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root[data-theme=dark] .post h2 span.hi{background:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .post h2 span.hi{background:none}}
 .post p{margin:0 0 .9em;max-width:62ch}
 .post p:first-of-type::first-letter{font:900 3.1em/0.82 "Bodoni Moda",serif;float:left;margin:6px 10px 0 0}
 .sample{display:inline-block;font:700 13px Manrope,sans-serif;border:1.5px dashed var(--ink);padding:3px 8px}
@@ -158,6 +162,7 @@ footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
 <script>
 {
 const TAGS=["Cotidiano","Lembranças","O universo e tudo mais","Teorias sem comprovação"];
+const TAGCOL={"Cotidiano":"#f4c9b4","Lembranças":"#d6cdf0","O universo e tudo mais":"#bfdcef","Teorias sem comprovação":"#c6e6cf"};
 const $=id=>document.getElementById(id);
 const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function hl(el,text,nq){
@@ -174,7 +179,7 @@ $("fTag").innerHTML=TAGS.map(t=>`<option>${t}</option>`).join("");
 
 function renderTags(){
   tagsEl.innerHTML="";
-  ["Todos",...TAGS].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",String(t===filter));b.onclick=()=>{filter=t;renderTags();render()};tagsEl.append(b)});
+  ["Todos",...TAGS].forEach(t=>{const b=document.createElement("button");b.textContent=t;if(TAGCOL[t]){b.dataset.c="1";b.style.setProperty("--c",TAGCOL[t])}b.setAttribute("aria-pressed",String(t===filter));b.onclick=()=>{filter=t;renderTags();render()};tagsEl.append(b)});
 }
 
 function render(){
@@ -192,10 +197,10 @@ function render(){
   for(const p of list){
     const a=document.createElement("article");a.className="post";
     const m=document.createElement("div");m.className="meta";
-    const c=document.createElement("span");c.className="chip";c.textContent=p.tag||"Cotidiano";
+    const c=document.createElement("span");c.className="chip";c.textContent=p.tag||"Cotidiano";a.style.setProperty("--c",TAGCOL[p.tag]||TAGCOL.Cotidiano);
     const d=document.createElement("span");d.textContent=fmt(p.date)+" · "+mins(p.body)+" min de leitura";
     m.append(c,d);
-    const h=document.createElement("h2");hl(h,p.title||"Sem título",nq);
+    const h=document.createElement("h2"),hs=document.createElement("span");hs.className="hi";hl(hs,p.title||"Sem título",nq);h.append(hs);
     a.append(m,h);
     String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q)});
     if(p.sample){const s=document.createElement("span");s.className="sample";s.textContent="Exemplo, pode apagar";m.append(s)}
