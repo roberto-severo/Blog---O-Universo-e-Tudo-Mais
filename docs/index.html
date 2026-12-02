@@ -41,7 +41,7 @@ mark{background:#f6e9a8;color:#0a0a0a;padding:0 .12em}
 .lede{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:28em;margin:0 0 24px;color:#d8d8d8}
 .lede i{color:#fff}
 .stamp{display:block;max-width:30em;border-top:1px solid #fafafa;padding-top:10px;font:500 14px/1.4 Manrope,sans-serif;color:#bdbdbd}
-.photo{margin:0;display:grid;gap:14px;justify-items:end;padding:7px 6px 0}
+.photo{margin:0 0 0 auto;display:grid;gap:14px;justify-items:start;padding:7px 6px 0;width:fit-content;max-width:100%;justify-self:end}
 .frame{position:relative;overflow:hidden;width:100%;max-height:460px;background:#000;aspect-ratio:4/3;}
 .baroque{position:relative;width:fit-content;max-width:100%;transition:width .6s ease;padding:clamp(6px,.8vw,9px);background:linear-gradient(135deg,#6e4b12,#e8c770 22%,#9a6e22 45%,#f3dc8e 62%,#7a5517 82%,#d4ad52);box-shadow:inset 0 0 0 2px #2b1c05,inset 0 0 0 4px #f3dc8e,inset 0 0 0 6px #6b4a12,0 18px 36px -14px rgba(0,0,0,.95),0 0 0 1px #2b1c05}
 .baroque::before{content:"";position:absolute;inset:3px;border:1px dotted #fff0b0;opacity:.75;pointer-events:none}
@@ -58,7 +58,7 @@ mark{background:#f6e9a8;color:#0a0a0a;padding:0 .12em}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease,transform 26s cubic-bezier(.2,.6,.2,1)}
 .frame.on img{opacity:1;transform:scale(1)}
 .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
-figcaption{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;font:italic 400 15px/1.4 "Newsreader",serif;color:#bdbdbd;opacity:0;transition:opacity 1.2s ease .9s}
+figcaption{width:0;min-width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;font:italic 400 15px/1.4 "Newsreader",serif;color:#bdbdbd;opacity:0;transition:opacity 1.2s ease .9s}
 .baroque:has(.frame.on)+figcaption{opacity:1}
 figcaption b{font-style:normal;font-weight:600;color:#fafafa}
 .cover .again{border:0;border-bottom:1px solid #6a6a6a;color:#bdbdbd;padding:6px 0;min-height:32px;font:500 13px Manrope,sans-serif;background:none}
