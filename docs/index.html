@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Memórias, causos do dia a dia e conclusões precipitadas sobre a vida.">
+<title>O Universo e Tudo Mais</title>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, bem-humorado, pessoal, com cara de filme noir
+   IDEA cartaz de filme noir: preto absoluto, uma foto clássica emoldurada, letreiro em Bodoni
+    PICTURE uma fotografia célebre em preto e branco, sorteada a cada visita, surgindo do escuro com zoom lento
+   COLOUR preto #0a0a0a, branco #fafafa, um cinza só para metadados
+   TYPE Bodoni Moda 900 para títulos + Newsreader para o texto, Manrope nos controles
+   LAYOUT capa preta: título à esquerda e cena à direita; abaixo, papel branco com crônicas em coluna de leitura; no celular, título, cena, crônicas */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#5e5e5e,#9a9a9a);--card:light-dark(#ffffff,#111111);--line:light-dark(#0a0a0a,#f2f2f2);--red:#ec3a2e;--blue:light-dark(#1f45c4,#8eacff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:#0a0a0a;color:#fafafa;border-bottom:1px solid #2a2a2a;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:900 clamp(28px,4.2vw,52px)/1 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.025em;color:var(--red);margin:0}
+.brand a{color:inherit;text-decoration:none}
+.search{position:relative;flex:0 1 340px;padding:0;display:block}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search input{background:#161616;color:#fafafa;border:1px solid #3a3a3a;padding:10px 36px 10px 38px;font:16px/1.3 Manrope,sans-serif;min-height:44px}
+.search input::placeholder{color:#8a8a8a}
+.search input:focus-visible{outline:2px solid #fafafa;outline-offset:2px;border-color:#fafafa}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none!important;color:#bdbdbd!important;min-height:36px;padding:6px 10px;font:500 18px/1 Manrope,sans-serif}
+.clear:hover{color:#fff!important}
+.cover{background:#0a0a0a;color:#fafafa;padding-top:2rem;border-bottom:1px solid #2a2a2a}
+mark{background:#f6e9a8;color:#0a0a0a;padding:0 .12em}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.lede{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:28em;margin:0 0 24px;color:#d8d8d8}
+.lede i{color:#fff}
+.stamp{display:block;max-width:30em;border-top:1px solid #fafafa;padding-top:10px;font:500 14px/1.4 Manrope,sans-serif;color:#bdbdbd}
+.photo{margin:0;display:grid;gap:14px;justify-items:end;padding:7px 6px 0}
+.frame{position:relative;overflow:hidden;width:100%;max-height:460px;background:#000;aspect-ratio:4/3;}
+.baroque{position:relative;width:fit-content;max-width:100%;transition:width .6s ease;padding:clamp(6px,.8vw,9px);background:linear-gradient(135deg,#6e4b12,#e8c770 22%,#9a6e22 45%,#f3dc8e 62%,#7a5517 82%,#d4ad52);box-shadow:inset 0 0 0 2px #2b1c05,inset 0 0 0 4px #f3dc8e,inset 0 0 0 6px #6b4a12,0 18px 36px -14px rgba(0,0,0,.95),0 0 0 1px #2b1c05}
+.baroque::before{content:"";position:absolute;inset:3px;border:1px dotted #fff0b0;opacity:.75;pointer-events:none}
+.baroque .frame{box-shadow:0 0 0 2px #2b1c05,0 0 0 4px #e3c066,0 0 0 5px #3a2706}
+.orn{position:absolute;width:clamp(20px,2.4vw,28px);height:clamp(20px,2.4vw,28px);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 70 70%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff1b8%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23d9ad4a%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%238a6018%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e6c56a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%225.0%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%225.0%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%226.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%221.05%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%226.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%221.05%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M6 6 L30 14 C24 18 18 24 14 30 Z%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 8 L22 18 M8 8 L18 22 M8 8 L21 21%22 stroke=%22%235a3d0c%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2262%22 cy=%2210%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2210%22 cy=%2262%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2244%22 cy=%2244%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:2}
+.orn.tl{left:-5px;top:-5px}.orn.tr{right:-5px;top:-5px;transform:scaleX(-1)}.orn.bl{left:-5px;bottom:-5px;transform:scaleY(-1)}.orn.br{right:-5px;bottom:-5px;transform:scale(-1,-1)}
+.shell{position:absolute;left:50%;top:-6px;width:clamp(22px,2.6vw,32px);aspect-ratio:2/1;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 40%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff1b8%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23d9ad4a%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%238a6018%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e6c56a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M8 34 A32 32 0 0 1 72 34 Z%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%222%22/%3E%3Cpath d=%22M40 34 L67.7 22.5%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L61.2 12.8%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L51.5 6.3%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L40.0 4.0%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L28.5 6.3%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L18.8 12.8%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L12.3 22.5%22 stroke=%22%235a3d0c%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M14 34 A26 26 0 0 1 66 34%22 fill=%22none%22 stroke=%22%23fff1b8%22 stroke-opacity=%22.6%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M2 36 C-2 26 8 22 12 30%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%224.8%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M2 36 C-2 26 8 22 12 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M2 36 C-2 26 8 22 12 30%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M78 36 C82 26 72 22 68 30%22 fill=%22none%22 stroke=%22%232b1c05%22 stroke-width=%224.8%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M78 36 C82 26 72 22 68 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M78 36 C82 26 72 22 68 30%22 fill=%22none%22 stroke=%22%23fff6d0%22 stroke-opacity=%22.55%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Ccircle cx=%2240%22 cy=%2234%22 r=%224%22 fill=%22url(%23g)%22 stroke=%22%232b1c05%22 stroke-width=%221.4%22/%3E%3C/svg%3E") center/contain no-repeat;z-index:2;pointer-events:none}
+.shell.b{top:auto;bottom:-6px;transform:translateX(-50%) scaleY(-1)}
+.baroque.laca{background:linear-gradient(135deg,#050505,#3c3c3c 20%,#0a0a0a 42%,#545454 60%,#070707 80%,#262626);box-shadow:inset 0 0 0 1px #000,inset 0 0 0 2px #8a8a8a,0 18px 36px -14px rgba(0,0,0,.95),0 0 0 1px #000,0 0 0 2px #5a5a5a}
+.baroque.laca::before{border-color:#9a9a9a;opacity:.5}
+.baroque.laca .frame{box-shadow:0 0 0 1px #000,0 0 0 2px #8a8a8a,0 0 0 3px #000}
+.baroque.laca .orn{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 70 70%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%239a9a9a%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%232a2a2a%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23050505%22/%3E%3Cstop offset=%221%22 stop-color=%22%234a4a4a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%225.0%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 10 C40 2 54 4 60 10%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.8%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%225.0%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 30 C2 40 4 54 10 60%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.8%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%226.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C34 4 52 12 50 28 C48 40 32 40 33 30 C34 23 43 24 41 30%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.8%22 stroke-width=%221.05%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%226.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 8 C4 34 12 52 28 50 C40 48 40 32 30 33 C23 34 24 43 30 41%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.8%22 stroke-width=%221.05%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M6 6 L30 14 C24 18 18 24 14 30 Z%22 fill=%22url(%23g)%22 stroke=%22%23000000%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 8 L22 18 M8 8 L18 22 M8 8 L21 21%22 stroke=%22%236a6a6a%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2262%22 cy=%2210%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%23000000%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2210%22 cy=%2262%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%23000000%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2244%22 cy=%2244%22 r=%223.4%22 fill=%22url(%23g)%22 stroke=%22%23000000%22 stroke-width=%221.4%22/%3E%3C/svg%3E")}
+.baroque.laca .shell{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 40%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%239a9a9a%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%232a2a2a%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23050505%22/%3E%3Cstop offset=%221%22 stop-color=%22%234a4a4a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M8 34 A32 32 0 0 1 72 34 Z%22 fill=%22url(%23g)%22 stroke=%22%23000000%22 stroke-width=%222%22/%3E%3Cpath d=%22M40 34 L67.7 22.5%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L61.2 12.8%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L51.5 6.3%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L40.0 4.0%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L28.5 6.3%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L18.8 12.8%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M40 34 L12.3 22.5%22 stroke=%22%236a6a6a%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M14 34 A26 26 0 0 1 66 34%22 fill=%22none%22 stroke=%22%239a9a9a%22 stroke-opacity=%22.6%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M2 36 C-2 26 8 22 12 30%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%224.8%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M2 36 C-2 26 8 22 12 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M2 36 C-2 26 8 22 12 30%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.8%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Cpath d=%22M78 36 C82 26 72 22 68 30%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%224.8%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M78 36 C82 26 72 22 68 30%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M78 36 C82 26 72 22 68 30%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.8%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 transform=%22translate(-.6 -.6)%22/%3E%3Ccircle cx=%2240%22 cy=%2234%22 r=%224%22 fill=%22url(%23g)%22 stroke=%22%23000000%22 stroke-width=%221.4%22/%3E%3C/svg%3E")}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease,transform 26s cubic-bezier(.2,.6,.2,1)}
+.frame.on img{opacity:1;transform:scale(1)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+figcaption{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;font:italic 400 15px/1.4 "Newsreader",serif;color:#bdbdbd;opacity:0;transition:opacity 1.2s ease .9s}
+.baroque:has(.frame.on)+figcaption{opacity:1}
+figcaption b{font-style:normal;font-weight:600;color:#fafafa}
+.cover .again{border:0;border-bottom:1px solid #6a6a6a;color:#bdbdbd;padding:6px 0;min-height:32px;font:500 13px Manrope,sans-serif;background:none}
+.cover .again:hover{color:#fff;border-bottom-color:#fff;background:none}
+@media(prefers-reduced-motion:reduce){.frame img,figcaption{transition:opacity .4s}.frame img{transform:none}}
+.tagband{position:static;background:var(--bg);border-bottom:1px solid var(--line);padding-block:6px}
+.bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.scroller{scroll-behavior:smooth}
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+.top,.tagband,.cover{position:static;flex:none}
+.cover{padding-block:clamp(12px,2.5vh,32px)}
+.frame{aspect-ratio:auto!important;--fh:clamp(90px,28vh,300px);height:var(--fh);width:min(100%,calc(var(--fh) * var(--r,1.4)));max-height:none!important}
+.photo{gap:18px}
+.lede{font-size:clamp(16px,1.9vw,23px);margin-bottom:12px}
+.scroller{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+@media(max-height:760px){.lede{margin-bottom:10px}.stamp{padding-top:8px;font-size:13px}}
+@media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.lede{font-size:15px;line-height:1.45;margin-bottom:8px}.stamp{font-size:12px;padding-top:6px}.frame{height:clamp(80px,18vh,180px)}figcaption{font-size:12px}figcaption .again{display:none}}
+@media(max-width:600px){.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px}.brand{font-size:26px}}
+.tags{display:flex;flex-wrap:wrap;gap:4px 18px}
+button{font:700 15px/1 Manrope,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;padding:11px 16px;min-height:44px;cursor:pointer}
+.tags button{border:0;border-bottom:2px solid transparent;padding:11px 0;font-weight:500;color:var(--soft)}
+.tags button:hover{color:var(--ink)}
+.tags button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--c,var(--ink));border-bottom-width:4px;font-weight:700}
+.tags button[data-c]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+button:not(.tags button):hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.write{background:var(--ink);color:var(--bg)}
+.write:hover{background:transparent!important;color:var(--ink)!important}
+.count{font:500 14px Manrope,sans-serif;color:var(--soft)}
+.posts{display:grid;gap:0;max-width:760px}
+.post{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line);position:relative}
+.post:first-child{padding-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 14px Manrope,sans-serif;color:var(--soft);margin-bottom:10px}
+.chip{background:var(--c,var(--ink));color:#0a0a0a;padding:3px 9px;font-weight:700}
+.post h2{font:900 clamp(28px,3.8vw,40px)/1.05 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.02em;margin:0 0 16px;color:var(--blue)}
+.post h2 span.hi{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c) 85%,transparent) 62%,color-mix(in srgb,var(--c) 85%,transparent) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root[data-theme=dark] .post h2 span.hi{background:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .post h2 span.hi{background:none}}
+.post p{margin:0 0 .9em;max-width:62ch}
+.post p:first-of-type::first-letter{font:900 3.1em/0.82 "Bodoni Moda",serif;float:left;margin:6px 10px 0 0}
+.sample{display:inline-block;font:700 13px Manrope,sans-serif;border:1.5px dashed var(--ink);padding:3px 8px}
+.tools{display:flex;gap:8px;margin-top:14px}
+.art{float:right;width:clamp(84px,17vw,140px);aspect-ratio:1;margin:0 0 12px clamp(12px,2.5vw,24px);display:grid;place-items:center}
+.art img{width:100%;height:100%;display:block;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
+.art.wait{border:1.5px dashed var(--soft);border-radius:50%;font:italic 400 13px/1.3 "Newsreader",serif;color:var(--soft);text-align:center;padding:10px}
+.post::after{content:"";display:block;clear:both}
+.totop{display:flex;align-items:flex-end;gap:10px;margin:22px 0 0 auto;border:0!important;background:none!important;padding:4px 0;min-height:44px;color:var(--soft)!important;font:italic 400 15px/1.2 "Newsreader",serif;cursor:pointer}
+.totop .hand{width:46px;height:66px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.28));transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.totop:hover{color:var(--ink)!important}
+.totop:hover .hand{transform:translateY(-6px) rotate(-4deg)}
+.totop.go .hand{transform:translateY(-40px) scale(1.1);transition:transform .35s cubic-bezier(.5,-0.4,.7,1)}
+@media(prefers-reduced-motion:reduce){.totop .hand,.totop.go .hand{transition:none;transform:none}}
+.tools button{font-size:14px;min-height:40px;padding:8px 14px;border-width:1px}
+.empty{max-width:760px;border:1.5px dashed var(--line);padding:36px;font-size:19px}
+.empty b{font-family:"Bodoni Moda",serif;font-weight:900}
+dialog{border:1.5px solid var(--line);border-radius:0;padding:0;width:min(720px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+form{padding:clamp(18px,4vw,32px);display:grid;gap:14px}
+form h3{font:900 30px/1.05 "Bodoni Moda",serif;margin:0}
+label{font:700 14px Manrope,sans-serif;display:grid;gap:6px}
+input,textarea,select{font:16px/1.5 "Newsreader",Georgia,serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0;padding:10px 12px;width:100%}
+textarea{min-height:260px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.err{font:700 14px Manrope,sans-serif;margin:0}
+footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
+@media(max-width:600px){.top .wrap{flex-direction:column;align-items:stretch;gap:10px}.search{flex:none}}
+@media(max-width:720px){.tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tags button{white-space:nowrap;flex:none}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<nav class="top" aria-label="Menu">
+  <div class="wrap">
+    <h1 class="brand"><a href="#">O Universo e Tudo Mais</a></h1>
+    <form class="search" role="search" id="searchForm">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#bdbdbd" stroke-width="2"/><path d="M15.5 15.5 L21 21" stroke="#bdbdbd" stroke-width="2" stroke-linecap="round"/></svg>
+      <label for="q" class="sr">Buscar crônicas</label>
+      <input id="q" type="search" placeholder="Buscar nas crônicas" autocomplete="off">
+      <button type="button" class="clear" id="clearQ" aria-label="Limpar busca" hidden>×</button>
+    </form>
+  </div>
+</nav>
+
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <p class="lede">Memórias, causos do dia a dia e conclusões precipitadas sobre a vida. Tudo passado pelo filtro da cabeça do Roberto, <i>que nem sempre está calibrado.</i></p>
+      <p class="stamp" id="joke" style="margin:0">A foto ao lado muda a cada visita.</p>
+    </div>
+    <figure class="photo" id="photo">
+      <div class="baroque laca"><div class="frame" id="frame"><img id="pic" alt=""></div><i class="orn tl"></i><i class="orn tr"></i><i class="orn bl"></i><i class="orn br"></i><i class="shell"></i><i class="shell b"></i></div>
+      <figcaption><span id="cap"></span><button type="button" id="next" class="again">Outra imagem</button></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+<div class="band tagband">
+  <div class="wrap">
+    <div class="bar">
+      <div class="tags" id="tags" role="group" aria-label="Filtrar por assunto"></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="count" id="count"></span><button class="write" id="writeBtn" hidden>Escrever crônica</button></div>
+    </div>
+  </div>
+</div>
+
+<main class="band" id="cronicas">
+  <div class="wrap">
+    <div class="posts" id="posts"><p class="count">Abrindo o almanaque…</p></div>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Escrito sem pressa e sem revisão de ninguém. Qualquer semelhança com a realidade é culpa da realidade.</div></footer>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3 id="formTitle">Nova crônica</h3>
+    <label for="fTitle">Título<input id="fTitle" required maxlength="140" placeholder="Ex.: O dia em que o micro-ondas me julgou"></label>
+    <div class="row">
+      <label for="fTag">Assunto<select id="fTag"></select></label>
+      <label for="fDate">Data<input id="fDate" type="date" required></label>
+    </div>
+    <label for="fBody">Texto<textarea id="fBody" required placeholder="Deixe uma linha em branco entre os parágrafos."></textarea></label>
+    <p class="err" id="fErr" hidden></p>
+    <div class="actions"><button type="button" id="cancel">Cancelar</button><button type="submit" class="write" id="save">Publicar</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const TAGS=["Cotidiano","Lembranças","O universo e tudo mais","Teorias sem comprovação"];
+const TAGCOL={"Cotidiano":"#f4c9b4","Lembranças":"#d6cdf0","O universo e tudo mais":"#bfdcef","Teorias sem comprovação":"#c6e6cf"};
+const $=id=>document.getElementById(id);
+const HAND=`<svg class="hand" viewBox="0 0 70 100" aria-hidden="true"><g stroke="#111" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g fill="#fff" stroke="#fff" stroke-width="7"><path d="M25 46V10q0-7 6.5-7T38 10v36z"/><path d="M16 50q0-12 12-12h16q14 0 14 12v12q0 12-12 12H28q-12 0-12-12z"/><path d="M11 74h50v8H11zM15 81h42v17H15z"/></g><path d="M25 46V10q0-7 6.5-7T38 10v36z" fill="#fbfaf6"/><path d="M27.5 10q4-5 8 0q0 4.5-4 4.5t-4-4.5z" fill="none" stroke-width="1.1"/><path d="M28.5 21h6M28.5 33h6" stroke-width="1"/><path d="M16 50q0-12 12-12h16q14 0 14 12v12q0 12-12 12H28q-12 0-12-12z" fill="#fbfaf6"/><ellipse cx="49" cy="45" rx="9" ry="6" fill="#fbfaf6"/><ellipse cx="50" cy="55" rx="9" ry="6" fill="#fbfaf6"/><ellipse cx="49" cy="65" rx="8.5" ry="6" fill="#fbfaf6"/><path d="M54 42l3 3M55 52l3 3M54 62l3 3" stroke-width=".9"/><path d="M19 64q-6-12 4-16q12-4 18 3q3 7-6 8H24" fill="#fbfaf6"/><path d="M33 50q4 0 6 3" fill="none" stroke-width="1"/><path d="M20 67q4 3 10 2M22 70q6 2 14 1" fill="none" stroke-width=".9"/><path d="M11 74h50v6q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0z" fill="#fbfaf6"/><path d="M16 74l1 5M23 74v5M30 74v5M37 74v5M44 74v5M51 74l-1 5M57 74l-1 5" stroke-width=".7"/><path d="M15 81h42l1 17H14z" fill="#111"/><path d="M20 84v11M26 84v11M32 84v11M38 84v11M44 84v11M50 84v11" stroke="#666" stroke-width=".7"/></g></svg>`;
+function cleanSvg(t){
+  if(typeof t!=="string"||t.length>60000)return "";
+  const m=t.match(/<svg[\s\S]*<\/svg>/i);if(!m)return "";
+  let s=m[0];if(/<script|<foreignObject|javascript:|\son\w+\s*=|<image|href\s*=\s*["']?(?!#)/i.test(s))return "";
+  if(!/xmlns=/.test(s))s=s.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+  return s;
+}
+async function makeArt(id,title,tag,body){
+  if(!sampler||!col||drawing[id])return;
+  drawing[id]=true;render();
+  const cor=(typeof TAGCOL!=="undefined"&&TAGCOL[tag])||"#f4c9b4";
+  const prompt=`Você é ilustrador de um blog de crônicas cômicas em português chamado "O Universo e Tudo Mais", com visual noir em preto e branco.
+Crie UM desenho em SVG que funcione como um pequeno logo/vinheta para a crônica abaixo, inspirado principalmente no título, com humor visual (um objeto ou personagem com uma expressão ou situação engraçada).
+Regras obrigatórias:
+- Responda somente com o código <svg>…</svg>, sem explicação e sem markdown.
+- viewBox="0 0 120 120", com xmlns="http://www.w3.org/2000/svg".
+- Moldura: um círculo branco (cx 60, cy 60, r 57, contorno #111 de 1.5) e dentro um círculo de fundo (r 53) preenchido com ${cor}.
+- Desenho em traço preto #111 (stroke-width entre 1 e 2.2, cantos arredondados), preenchimentos em #fbfaf6, #111 ou tons de cinza; a única cor além disso é ${cor} e tons dela.
+- Estilo de gravura/xilogravura simples e limpo: poucas formas confiantes, alguma hachura fina.
+- Sem texto, exceto no máximo um número curto se fizer parte da piada. Sem <image>, <script>, <foreignObject>, fontes externas, filtros ou links.
+- Tudo dentro do círculo; no máximo uns 4 mil caracteres.
+Título: ${title}
+Assunto: ${tag}
+Começo do texto: ${String(body||"").slice(0,500)}`;
+  try{
+    const r=await sampler(prompt,{modelTier:"default",cache:false});
+    const svg=cleanSvg(r&&r.text);
+    if(svg)await col.doc(id).update({art:svg,artTitle:title});
+  }catch(e){}
+  delete drawing[id];render();
+}
+function toTop(){
+  const sc=document.getElementById("scroller");const el=sc&&sc.scrollHeight>sc.clientHeight?sc:document.scrollingElement;
+  const from=el.scrollTop,t0=performance.now(),dur=Math.min(450,180+from/12);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.scrollTop=0;return}
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.scrollTop=from*(1-e);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function hl(el,text,nq){
+  const i=nq?norm(text).indexOf(nq):-1;
+  if(i<0){el.textContent=text;return}
+  const m=document.createElement("mark");m.textContent=text.slice(i,i+nq.length);
+  el.append(text.slice(0,i),m,text.slice(i+nq.length));
+}
+const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
+let sampler=null,drawing={},query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
+const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
+$("fTag").innerHTML=TAGS.map(t=>`<option>${t}</option>`).join("");
+
+function renderTags(){
+  tagsEl.innerHTML="";
+  ["Todos",...TAGS].forEach(t=>{const b=document.createElement("button");b.textContent=t;if(TAGCOL[t]){b.dataset.c="1";b.style.setProperty("--c",TAGCOL[t])}b.setAttribute("aria-pressed",String(t===filter));b.onclick=()=>{filter=t;renderTags();render()};tagsEl.append(b)});
+}
+
+function render(){
+  if(!loaded)return;
+  const nq=norm(query.trim());
+  const list=posts.filter(p=>(filter==="Todos"||p.tag===filter)&&(!nq||norm([p.title,p.body,p.tag].join(" ")).includes(nq))).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0));
+  countEl.textContent=(list.length===1?"1 crônica":list.length+" crônicas")+(nq?" com “"+query.trim()+"”":"");
+  postsEl.innerHTML="";
+  if(!list.length){
+    const e=document.createElement("div");e.className="empty";
+    if(nq){const b=document.createElement("b");b.textContent="Nada sobre “"+query.trim()+"”.";e.append(b," Ainda. A vida costuma resolver isso.")}
+    else e.innerHTML=posts.length?"<b>Nada por aqui.</b> Esse assunto ainda não rendeu história.":"<b>Página em branco.</b> O universo está quieto por enquanto.";
+    postsEl.append(e);return;
+  }
+  for(const p of list){
+    const a=document.createElement("article");a.className="post";
+    if(drawing[p.id]){const w=document.createElement("div");w.className="art wait";w.textContent="desenhando…";a.append(w)}
+    else{const svg=cleanSvg(p.art);if(svg){const f=document.createElement("figure");f.className="art";const im=document.createElement("img");im.alt="Desenho para “"+(p.title||"")+"”";im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);f.append(im);a.append(f)}}
+    const m=document.createElement("div");m.className="meta";
+    const c=document.createElement("span");c.className="chip";c.textContent=p.tag||"Cotidiano";a.style.setProperty("--c",TAGCOL[p.tag]||TAGCOL.Cotidiano);
+    const d=document.createElement("span");d.textContent=fmt(p.date)+" · "+mins(p.body)+" min de leitura";
+    m.append(c,d);
+    const h=document.createElement("h2"),hs=document.createElement("span");hs.className="hi";hl(hs,p.title||"Sem título",nq);h.append(hs);
+    a.append(m,h);
+    String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q)});
+    if(p.sample){const s=document.createElement("span");s.className="sample";s.textContent="Exemplo, pode apagar";m.append(s)}
+    const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
+    up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
+    up.onclick=()=>{up.classList.add("go");toTop();setTimeout(()=>up.classList.remove("go"),600)};
+    a.append(up);
+    if(canWrite){
+      const t=document.createElement("div");t.className="tools";
+      if(sampler){const nb=document.createElement("button");nb.textContent=p.art?"Novo desenho":"Criar desenho";nb.disabled=!!drawing[p.id];nb.onclick=()=>makeArt(p.id,p.title,p.tag,p.body);t.append(nb)}
+      const eb=document.createElement("button");eb.textContent="Editar";eb.onclick=()=>openForm(p);
+      const db2=document.createElement("button");db2.textContent="Apagar";
+      db2.onclick=async()=>{if(db2.dataset.sure){db2.disabled=true;try{await col.doc(p.id).delete()}catch(e){db2.textContent="Não deu, tente de novo";db2.disabled=false;delete db2.dataset.sure}}else{db2.dataset.sure="1";db2.textContent="Apagar mesmo?";setTimeout(()=>{if(db2.isConnected){delete db2.dataset.sure;db2.textContent="Apagar"}},4000)}};
+      t.append(eb,db2);a.append(t);
+    }
+    postsEl.append(a);
+  }
+}
+
+function openForm(p){
+  editing=p||null;
+  $("formTitle").textContent=p?"Editar crônica":"Nova crônica";
+  $("fTitle").value=p?p.title||"":"";
+  $("fTag").value=p?p.tag||TAGS[0]:TAGS[0];
+  $("fDate").value=p?p.date||"":new Date().toISOString().slice(0,10);
+  $("fBody").value=p?p.body||"":"";
+  $("fErr").hidden=true;
+  try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}
+}
+$("writeBtn").onclick=()=>openForm();
+$("cancel").onclick=()=>dlg.close();
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const data={title:$("fTitle").value.trim(),tag:$("fTag").value,date:$("fDate").value,body:$("fBody").value.trim(),sample:false};
+  if(!data.title||!data.body||!data.date)return;
+  const btn=$("save");btn.disabled=true;
+  try{
+    let id,needArt=true;
+    if(editing){id=editing.id;needArt=!editing.art||editing.title!==data.title;await col.doc(id).update(data)}
+    else{const ref=await col.add({...data,createdAt:Date.now()});id=ref.id}
+    dlg.close();
+    if(needArt)makeArt(id,data.title,data.tag,data.body);
+  }catch(err){$("fErr").textContent="Não consegui salvar. Seu texto continua aqui, tente de novo.";$("fErr").hidden=false}
+  btn.disabled=false;
+});
+
+renderTags();
+{const q=$("q"),cl=$("clearQ");
+ q.addEventListener("input",()=>{query=q.value;cl.hidden=!q.value;render();$("scroller").scrollTop=0});
+ q.addEventListener("keydown",e=>{if(e.key==="Escape"){q.value="";query="";cl.hidden=true;render()}});
+ $("searchForm").addEventListener("submit",e=>{e.preventDefault();const sc=$("scroller");if(sc.scrollHeight>sc.clientHeight)sc.scrollTo({top:0,behavior:"smooth"});else $("cronicas").scrollIntoView({behavior:"smooth"});q.blur()});
+ const top=document.querySelector(".top"),setH=()=>document.documentElement.style.setProperty("--topH",top.offsetHeight+"px");
+ const topRO=new ResizeObserver(setH);topRO.observe(top);setH();
+ cl.onclick=()=>{q.value="";query="";cl.hidden=true;render();q.focus()};}
+const PICS=[
+ ["lange.jpg","Dorothea Lange","Casa abandonada no Dust Bowl","c. 1935–1940",1024/788],
+ ["muybridge.jpg","Eadweard Muybridge","Locomoção animal: gato doméstico","1887",1024/510],
+ ["osullivan.jpg","Timothy O’Sullivan","Black Cañon, rio Colorado","1871",1024/750],
+ ["beato.jpg","Felice Beato","Barcos no rio, Nagasaki","c. 1865",1024/819],
+ ["braun.jpg","Adolphe Braun","Paisagem alpina","1865–1870",1024/484],
+ ["emerson.jpg","Peter Henry Emerson","Uma pastoral de março, Suffolk","1888",1024/498],
+ ["azari.jpg","Fedele Azari","Avião visto de cima","1914–1929",1024/717],
+ ["monalisa.jpg","Leonardo da Vinci","Mona Lisa","c. 1503–1519",0.671],
+ ["adao.jpg","Michelangelo","A criação de Adão","c. 1512",2.1786],
+ ["friedrich.jpg","Caspar David Friedrich","Caminhante sobre o mar de névoa","c. 1818",0.781],
+ ["ceia.jpg","Leonardo da Vinci","A última ceia","1495–1498",1.8382],
+ ["babel.jpg","Pieter Bruegel, o Velho","A Torre de Babel","1563",1.3675],
+ ["arminho.jpg","Leonardo da Vinci","Dama com arminho","c. 1489–1491",0.744],
+ ["mateus.jpg","Caravaggio","A vocação de São Mateus","1599–1600",1.046],
+ ["horacios.jpg","Jacques-Louis David","O juramento dos Horácios","1784",1.2903],
+ ["meninas.jpg","Diego Velázquez","As meninas","1656",1.4879],
+ ["balanco.jpg","Jean-Honoré Fragonard","O balanço","1767",0.78],
+ ["parasol.jpg","Claude Monet","Mulher com sombrinha","1875",0.8056],
+ ["arcimboldo.jpg","Giuseppe Arcimboldo","Outono","1573",0.812],
+ ["trapaceiros.jpg","Caravaggio","Os trapaceiros","c. 1594",1.385],
+ ["shalott.jpg","John William Waterhouse","A Dama de Shalott","1888",1.3038],
+ ["noite-estrelada.jpg","Vincent van Gogh","A noite estrelada","1889",1.6],
+ ["grito.jpg","Edvard Munch","O grito","1893",0.785],
+ ["onda.jpg","Katsushika Hokusai","A grande onda de Kanagawa","c. 1831",1.8054],
+ ["minotauro.jpg","J. M. W. Turner","O naufrágio do Minotauro","c. 1810",1.4502],
+ ["hopper.jpg","Marinha dos EUA","Retrato da almirante Grace Hopper","1984",0.8533],
+ ["hubble.jpg","NASA","Campo Profundo do Hubble","1995",1.1468]
+];
+let picIdx=-1;
+function showPic(){
+  /* sacola embaralhada: mostra todas as fotos antes de repetir, sem repetir na virada */
+  let bag=[];try{bag=JSON.parse(localStorage.getItem("sacolaFotos")||"[]")}catch(e){}
+  bag=Array.isArray(bag)?bag.filter(k=>Number.isInteger(k)&&k>=0&&k<PICS.length):[];
+  if(picIdx<0){try{picIdx=+(localStorage.getItem("ultimaFoto")??-1)}catch(e){}}
+  if(!bag.length){bag=PICS.map((_,k)=>k);for(let k=bag.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[bag[k],bag[r]]=[bag[r],bag[k]]}if(bag.length>1&&bag[bag.length-1]===picIdx)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}
+  const i=bag.pop();picIdx=i;
+  try{localStorage.setItem("sacolaFotos",JSON.stringify(bag));localStorage.setItem("ultimaFoto",String(i))}catch(e){}
+  const [f,who,what,when,ratio]=PICS[i],fr=$("frame"),img=$("pic");
+  fr.classList.remove("on");
+  setTimeout(()=>{
+    fr.style.aspectRatio=String(ratio);fr.style.setProperty("--r",String(ratio));
+    img.alt=what+", de "+who;
+    img.onload=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>fr.classList.add("on")));
+    img.src="img/"+f;
+    const c=$("cap");c.textContent="";const b=document.createElement("b");b.textContent=who;c.append(b,", "+what+", "+when);
+  },fr.classList.length?0:0);
+}
+const JOKES=["A foto ao lado muda a cada recarga. Não é indecisão, é curadoria.",
+ "Recarregue a página e a foto ao lado muda. É o único botão de reiniciar que funciona por aqui.",
+ "A imagem ao lado é sorteada a cada visita, igual humor de segunda-feira.",
+ "Aperte F5 e ganhe outra foto clássica. Infelizmente, não funciona com a vida.",
+ "A foto ao lado troca a cada refresh. O autor continua o mesmo, sinto muito.",
+ "Cada recarga traz uma foto nova ao lado. É o mais perto de viajar no tempo que este blog oferece.",
+ "A imagem ao lado é aleatória. Qualquer significado profundo é coincidência, ou culpa sua.",
+ "Recarregue e a foto muda. A próxima também será em preto e branco: sou coerente em alguma coisa.",
+ "A foto ao lado foi escolhida por sorteio. Mais democrático que muita eleição de síndico.",
+ "Não gostou da foto? Recarregue. Aqui, ao contrário da família, dá para trocar.",
+ "A imagem ao lado muda a cada visita. Já o preço do café só sobe.",
+ "Recarregue a página para ver outra foto. Os boletos, infelizmente, continuam os mesmos.",
+ "A foto ao lado é um bingo: cada recarga, uma pedra nova. Ninguém ganha nada, mas é divertido.",
+ "Cada vez que você recarrega, um fotógrafo do século XIX ganha mais uma visualização. Ele agradece, lá de onde estiver.",
+ "A imagem ao lado se renova a cada visita. Quem dera o meu joelho.",
+ "Recarregue e a foto muda. Prometo que não é o algoritmo tentando te vender nada.",
+ "A foto ao lado é sorteada a cada acesso. Feito amigo secreto, só que sem a meia de presente.",
+ "Atualize a página e a foto troca. Se a foto não mudou, a culpa é do acaso, não minha.",
+ "A foto ao lado muda a cada recarga. É a minha versão de redecorar a sala sem mover um móvel.",
+ "Cada recarga, uma foto. Cada foto, um clássico. Cada clássico, uma desculpa para não escrever.",
+ "A foto ao lado tem prazo de validade: dura até você apertar F5.",
+ "Recarregue a página: a foto muda, o texto não, e o autor finge que planejou tudo.",
+ "A imagem ao lado é sorteada. Foi o mais perto que cheguei de ter uma galeria de arte.",
+ "Toda vez que a página recarrega, a foto troca. Toda vez que eu recarrego, só o cansaço aumenta.",
+ "A foto ao lado é um sorteio honesto. Não aceito suborno, mas aceito café.",
+ "Recarregue e veja outra foto. É mais barato que ir a um museu e não tem fila no banheiro.",
+ "A imagem ao lado troca a cada visita, como as minhas certezas aos domingos.",
+ "Aperte F5 e a foto muda. Aperte de novo e muda outra vez. Pronto, você já sabe brincar.",
+ "A foto ao lado é aleatória. Igual ao lugar onde eu deixo as chaves.",
+ "Cada recarga sorteia uma foto nova. Se aparecer a mesma, é sinal. Não sei de quê, mas é sinal.",
+ "A imagem ao lado muda a cada visita. Este parágrafo, não. Ele é teimoso.",
+ "Recarregue a página e troque a foto. O controle remoto da TV, esse continua sumido.",
+ "A foto ao lado foi escolhida pelo destino, com uma ajudinha do Math.random().",
+ "Cada visita, uma foto. É o meu jeito de dizer que estava com saudade sem parecer carente.",
+ "A imagem ao lado se troca sozinha a cada recarga. Quem me dera fazer isso com a roupa de cama.",
+ "Recarregue e ganhe outra fotografia célebre. Sem frete, sem taxa, sem cadastro.",
+ "A foto ao lado é sorteada a cada acesso. Repetição só acontece por ironia do universo.",
+ "Atualize a página para ver outra foto. Atualizar a vida eu ainda estou aprendendo.",
+ "A imagem ao lado muda a cada recarga. É mais pontual que o ônibus da minha rua.",
+ "A foto ao lado é diferente a cada visita. Não posso dizer o mesmo do meu almoço.",
+ "Recarregue a página: outra foto, a mesma vontade de procrastinar.",
+ "A imagem ao lado troca a cada refresh. Nenhum fotógrafo foi consultado, todos já morreram faz tempo.",
+ "A foto ao lado é sorteada. Se você ficar recarregando só para ver todas, saiba que eu também fiz isso.",
+ "Cada recarga muda a foto ao lado. A minha opinião sobre abacaxi na pizza, essa nunca muda.",
+ "A foto ao lado muda a cada visita. Considere isso o papel de parede rotativo da minha cabeça.",
+ "Recarregue e a imagem troca. É como zapear canais, só que todos passam filme antigo.",
+ "A foto ao lado é aleatória e em preto e branco, porque colorido eu já sou demais.",
+ "Toda recarga sorteia uma foto nova. O sorteio é justo; a vida, nem sempre.",
+ "A imagem ao lado muda a cada acesso. Pense nela como uma janela que dá para outro século.",
+ "Recarregue a página e a foto troca. O texto ao lado finge que não viu.",
+ "A foto ao lado é sorteada a cada visita. Feito sabor de pastel de feira: nunca se sabe o que vem.",
+ "Aperte F5 e veja outra foto. Se nada mudar, pode ter sido o universo pregando uma peça.",
+ "A imagem ao lado é diferente a cada recarga. A minha cara no espelho de manhã, infelizmente, é sempre a mesma.",
+ "Cada visita, uma foto clássica. É cultura de graça, e eu nem cobro entrada.",
+ "A foto ao lado muda quando você recarrega. Mudar de ideia é comigo, mudar de foto é com o navegador.",
+ "Recarregue a página e a foto troca. Cuidado: vicia mais que abrir a geladeira sem fome.",
+ "A imagem ao lado é sorteada. Eu queria uma foto minha ali, mas o júri foi unânime.",
+ "A foto ao lado troca a cada visita. Se você já viu todas, parabéns, recarregou demais.",
+ "Cada recarga traz outra imagem ao lado. É o mais próximo de um sorteio que eu ganhei na vida.",
+ "A foto ao lado muda a cada refresh. O Wi-Fi da casa da minha tia, nem com reza.",
+ "Recarregue e veja outra foto. Garanto que nenhuma delas é minha foto 3x4 do RG.",
+ "A imagem ao lado é aleatória. Já a vontade de comer um pãozinho às cinco da tarde é constante."];
+{/* sacola embaralhada: passa por todas as frases antes de repetir */
+ let bag=[];try{bag=JSON.parse(localStorage.getItem("sacolaPiadas")||"[]")}catch(e){}
+ bag=Array.isArray(bag)?bag.filter(i=>Number.isInteger(i)&&i>=0&&i<JOKES.length):[];
+ if(!bag.length){bag=JOKES.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[bag[i],bag[k]]=[bag[k],bag[i]]}}
+ const j=bag.pop();try{localStorage.setItem("sacolaPiadas",JSON.stringify(bag))}catch(e){}
+ $("joke").textContent=JOKES[j];}
+$("next").onclick=()=>{$("frame").classList.remove("on");setTimeout(showPic,900)};
+showPic();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){postsEl.innerHTML='<div class="empty"><b>O almanaque demorou.</b> Recarregue a página daqui a pouco.</div>'}},10000);
+  canWrite=false;sampler=null;
+  try{
+    const r=await fetch("posts.json",{cache:"no-cache"});
+    if(!r.ok)throw new Error(r.status);
+    const lista=await r.json();
+    clearTimeout(timer);loaded=true;posts=Array.isArray(lista)?lista:[];render();
+  }catch(e){clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'}
+})();
+}
+</script>
+</body>
+</html>
