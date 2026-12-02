@@ -94,6 +94,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .post p:first-of-type::first-letter{font:900 3.1em/0.82 "Bodoni Moda",serif;float:left;margin:6px 10px 0 0}
 .sample{display:inline-block;font:700 13px Manrope,sans-serif;border:1.5px dashed var(--ink);padding:3px 8px}
 .tools{display:flex;gap:8px;margin-top:14px}
+.art{float:right;width:clamp(84px,17vw,140px);aspect-ratio:1;margin:0 0 12px clamp(12px,2.5vw,24px);display:grid;place-items:center}
+.art img{width:100%;height:100%;display:block;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
+.art.wait{border:1.5px dashed var(--soft);border-radius:50%;font:italic 400 13px/1.3 "Newsreader",serif;color:var(--soft);text-align:center;padding:10px}
+.post::after{content:"";display:block;clear:both}
 .totop{display:flex;align-items:flex-end;gap:10px;margin:22px 0 0 auto;border:0!important;background:none!important;padding:4px 0;min-height:44px;color:var(--soft)!important;font:italic 400 15px/1.2 "Newsreader",serif;cursor:pointer}
 .totop .hand{width:46px;height:66px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.28));transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .totop:hover{color:var(--ink)!important}
@@ -183,6 +187,37 @@ const TAGS=["Cotidiano","Lembranças","O universo e tudo mais","Teorias sem comp
 const TAGCOL={"Cotidiano":"#f4c9b4","Lembranças":"#d6cdf0","O universo e tudo mais":"#bfdcef","Teorias sem comprovação":"#c6e6cf"};
 const $=id=>document.getElementById(id);
 const HAND=`<svg class="hand" viewBox="0 0 70 100" aria-hidden="true"><g stroke="#111" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g fill="#fff" stroke="#fff" stroke-width="7"><path d="M25 46V10q0-7 6.5-7T38 10v36z"/><path d="M16 50q0-12 12-12h16q14 0 14 12v12q0 12-12 12H28q-12 0-12-12z"/><path d="M11 74h50v8H11zM15 81h42v17H15z"/></g><path d="M25 46V10q0-7 6.5-7T38 10v36z" fill="#fbfaf6"/><path d="M27.5 10q4-5 8 0q0 4.5-4 4.5t-4-4.5z" fill="none" stroke-width="1.1"/><path d="M28.5 21h6M28.5 33h6" stroke-width="1"/><path d="M16 50q0-12 12-12h16q14 0 14 12v12q0 12-12 12H28q-12 0-12-12z" fill="#fbfaf6"/><ellipse cx="49" cy="45" rx="9" ry="6" fill="#fbfaf6"/><ellipse cx="50" cy="55" rx="9" ry="6" fill="#fbfaf6"/><ellipse cx="49" cy="65" rx="8.5" ry="6" fill="#fbfaf6"/><path d="M54 42l3 3M55 52l3 3M54 62l3 3" stroke-width=".9"/><path d="M19 64q-6-12 4-16q12-4 18 3q3 7-6 8H24" fill="#fbfaf6"/><path d="M33 50q4 0 6 3" fill="none" stroke-width="1"/><path d="M20 67q4 3 10 2M22 70q6 2 14 1" fill="none" stroke-width=".9"/><path d="M11 74h50v6q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0z" fill="#fbfaf6"/><path d="M16 74l1 5M23 74v5M30 74v5M37 74v5M44 74v5M51 74l-1 5M57 74l-1 5" stroke-width=".7"/><path d="M15 81h42l1 17H14z" fill="#111"/><path d="M20 84v11M26 84v11M32 84v11M38 84v11M44 84v11M50 84v11" stroke="#666" stroke-width=".7"/></g></svg>`;
+function cleanSvg(t){
+  if(typeof t!=="string"||t.length>60000)return "";
+  const m=t.match(/<svg[\s\S]*<\/svg>/i);if(!m)return "";
+  let s=m[0];if(/<script|<foreignObject|javascript:|\son\w+\s*=|<image|href\s*=\s*["']?(?!#)/i.test(s))return "";
+  if(!/xmlns=/.test(s))s=s.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+  return s;
+}
+async function makeArt(id,title,tag,body){
+  if(!sampler||!col||drawing[id])return;
+  drawing[id]=true;render();
+  const cor=(typeof TAGCOL!=="undefined"&&TAGCOL[tag])||"#f4c9b4";
+  const prompt=`Você é ilustrador de um blog de crônicas cômicas em português chamado "O Universo e Tudo Mais", com visual noir em preto e branco.
+Crie UM desenho em SVG que funcione como um pequeno logo/vinheta para a crônica abaixo, inspirado principalmente no título, com humor visual (um objeto ou personagem com uma expressão ou situação engraçada).
+Regras obrigatórias:
+- Responda somente com o código <svg>…</svg>, sem explicação e sem markdown.
+- viewBox="0 0 120 120", com xmlns="http://www.w3.org/2000/svg".
+- Moldura: um círculo branco (cx 60, cy 60, r 57, contorno #111 de 1.5) e dentro um círculo de fundo (r 53) preenchido com ${cor}.
+- Desenho em traço preto #111 (stroke-width entre 1 e 2.2, cantos arredondados), preenchimentos em #fbfaf6, #111 ou tons de cinza; a única cor além disso é ${cor} e tons dela.
+- Estilo de gravura/xilogravura simples e limpo: poucas formas confiantes, alguma hachura fina.
+- Sem texto, exceto no máximo um número curto se fizer parte da piada. Sem <image>, <script>, <foreignObject>, fontes externas, filtros ou links.
+- Tudo dentro do círculo; no máximo uns 4 mil caracteres.
+Título: ${title}
+Assunto: ${tag}
+Começo do texto: ${String(body||"").slice(0,500)}`;
+  try{
+    const r=await sampler(prompt,{modelTier:"default",cache:false});
+    const svg=cleanSvg(r&&r.text);
+    if(svg)await col.doc(id).update({art:svg,artTitle:title});
+  }catch(e){}
+  delete drawing[id];render();
+}
 function toTop(){
   const sc=document.getElementById("scroller");const el=sc&&sc.scrollHeight>sc.clientHeight?sc:document.scrollingElement;
   const from=el.scrollTop,t0=performance.now(),dur=Math.min(450,180+from/12);
@@ -198,7 +233,7 @@ function hl(el,text,nq){
   el.append(text.slice(0,i),m,text.slice(i+nq.length));
 }
 const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
-let query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
+let sampler=null,drawing={},query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
 const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
 const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
 $("fTag").innerHTML=TAGS.map(t=>`<option>${t}</option>`).join("");
@@ -222,6 +257,8 @@ function render(){
   }
   for(const p of list){
     const a=document.createElement("article");a.className="post";
+    if(drawing[p.id]){const w=document.createElement("div");w.className="art wait";w.textContent="desenhando…";a.append(w)}
+    else{const svg=cleanSvg(p.art);if(svg){const f=document.createElement("figure");f.className="art";const im=document.createElement("img");im.alt="Desenho para “"+(p.title||"")+"”";im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);f.append(im);a.append(f)}}
     const m=document.createElement("div");m.className="meta";
     const c=document.createElement("span");c.className="chip";c.textContent=p.tag||"Cotidiano";a.style.setProperty("--c",TAGCOL[p.tag]||TAGCOL.Cotidiano);
     const d=document.createElement("span");d.textContent=fmt(p.date)+" · "+mins(p.body)+" min de leitura";
@@ -236,6 +273,7 @@ function render(){
     a.append(up);
     if(canWrite){
       const t=document.createElement("div");t.className="tools";
+      if(sampler){const nb=document.createElement("button");nb.textContent=p.art?"Novo desenho":"Criar desenho";nb.disabled=!!drawing[p.id];nb.onclick=()=>makeArt(p.id,p.title,p.tag,p.body);t.append(nb)}
       const eb=document.createElement("button");eb.textContent="Editar";eb.onclick=()=>openForm(p);
       const db2=document.createElement("button");db2.textContent="Apagar";
       db2.onclick=async()=>{if(db2.dataset.sure){db2.disabled=true;try{await col.doc(p.id).delete()}catch(e){db2.textContent="Não deu, tente de novo";db2.disabled=false;delete db2.dataset.sure}}else{db2.dataset.sure="1";db2.textContent="Apagar mesmo?";setTimeout(()=>{if(db2.isConnected){delete db2.dataset.sure;db2.textContent="Apagar"}},4000)}};
@@ -263,9 +301,11 @@ $("form").addEventListener("submit",async e=>{
   if(!data.title||!data.body||!data.date)return;
   const btn=$("save");btn.disabled=true;
   try{
-    if(editing)await col.doc(editing.id).update(data);
-    else await col.add({...data,createdAt:Date.now()});
+    let id,needArt=true;
+    if(editing){id=editing.id;needArt=!editing.art||editing.title!==data.title;await col.doc(id).update(data)}
+    else{const ref=await col.add({...data,createdAt:Date.now()});id=ref.id}
     dlg.close();
+    if(needArt)makeArt(id,data.title,data.tag,data.body);
   }catch(err){$("fErr").textContent="Não consegui salvar. Seu texto continua aqui, tente de novo.";$("fErr").hidden=false}
   btn.disabled=false;
 });
@@ -403,6 +443,7 @@ showPic();
   if(!db){clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Fechado para balanço.</b> Abra esta página logado no Claude para ler as crônicas.</div>';return}
   canWrite=!!((await user?.canEdit?.())??false);
   $("writeBtn").hidden=!canWrite;
+  if(canWrite){try{sampler=await window.claude?.use?.("sample")}catch(e){sampler=null}}
   col=db.collection("posts");
   col.onSnapshot(s=>{clearTimeout(timer);loaded=true;posts=s.docs.map(d=>({id:d.id,...d.data()}));render()},
     ()=>{clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'});
