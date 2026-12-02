@@ -94,6 +94,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .post p:first-of-type::first-letter{font:900 3.1em/0.82 "Bodoni Moda",serif;float:left;margin:6px 10px 0 0}
 .sample{display:inline-block;font:700 13px Manrope,sans-serif;border:1.5px dashed var(--ink);padding:3px 8px}
 .tools{display:flex;gap:8px;margin-top:14px}
+.totop{display:flex;align-items:flex-end;gap:10px;margin:22px 0 0 auto;border:0!important;background:none!important;padding:4px 0;min-height:44px;color:var(--soft)!important;font:italic 400 15px/1.2 "Newsreader",serif;cursor:pointer}
+.totop .hand{width:46px;height:66px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.28));transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.totop:hover{color:var(--ink)!important}
+.totop:hover .hand{transform:translateY(-6px) rotate(-4deg)}
+.totop.go .hand{transform:translateY(-40px) scale(1.1);transition:transform .35s cubic-bezier(.5,-0.4,.7,1)}
+@media(prefers-reduced-motion:reduce){.totop .hand,.totop.go .hand{transition:none;transform:none}}
 .tools button{font-size:14px;min-height:40px;padding:8px 14px;border-width:1px}
 .empty{max-width:760px;border:1.5px dashed var(--line);padding:36px;font-size:19px}
 .empty b{font-family:"Bodoni Moda",serif;font-weight:900}
@@ -176,6 +182,14 @@ footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
 const TAGS=["Cotidiano","Lembranças","O universo e tudo mais","Teorias sem comprovação"];
 const TAGCOL={"Cotidiano":"#f4c9b4","Lembranças":"#d6cdf0","O universo e tudo mais":"#bfdcef","Teorias sem comprovação":"#c6e6cf"};
 const $=id=>document.getElementById(id);
+const HAND=`<svg class="hand" viewBox="0 0 70 100" aria-hidden="true"><g stroke="#111" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g fill="#fff" stroke="#fff" stroke-width="7"><path d="M25 46V10q0-7 6.5-7T38 10v36z"/><path d="M16 50q0-12 12-12h16q14 0 14 12v12q0 12-12 12H28q-12 0-12-12z"/><path d="M11 74h50v8H11zM15 81h42v17H15z"/></g><path d="M25 46V10q0-7 6.5-7T38 10v36z" fill="#fbfaf6"/><path d="M27.5 10q4-5 8 0q0 4.5-4 4.5t-4-4.5z" fill="none" stroke-width="1.1"/><path d="M28.5 21h6M28.5 33h6" stroke-width="1"/><path d="M16 50q0-12 12-12h16q14 0 14 12v12q0 12-12 12H28q-12 0-12-12z" fill="#fbfaf6"/><ellipse cx="49" cy="45" rx="9" ry="6" fill="#fbfaf6"/><ellipse cx="50" cy="55" rx="9" ry="6" fill="#fbfaf6"/><ellipse cx="49" cy="65" rx="8.5" ry="6" fill="#fbfaf6"/><path d="M54 42l3 3M55 52l3 3M54 62l3 3" stroke-width=".9"/><path d="M19 64q-6-12 4-16q12-4 18 3q3 7-6 8H24" fill="#fbfaf6"/><path d="M33 50q4 0 6 3" fill="none" stroke-width="1"/><path d="M20 67q4 3 10 2M22 70q6 2 14 1" fill="none" stroke-width=".9"/><path d="M11 74h50v6q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0q-3.6 4.5-7.2 0q-3.6 4.5-7.1 0z" fill="#fbfaf6"/><path d="M16 74l1 5M23 74v5M30 74v5M37 74v5M44 74v5M51 74l-1 5M57 74l-1 5" stroke-width=".7"/><path d="M15 81h42l1 17H14z" fill="#111"/><path d="M20 84v11M26 84v11M32 84v11M38 84v11M44 84v11M50 84v11" stroke="#666" stroke-width=".7"/></g></svg>`;
+function toTop(){
+  const sc=document.getElementById("scroller");const el=sc&&sc.scrollHeight>sc.clientHeight?sc:document.scrollingElement;
+  const from=el.scrollTop,t0=performance.now(),dur=Math.min(450,180+from/12);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.scrollTop=0;return}
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.scrollTop=from*(1-e);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
 const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function hl(el,text,nq){
   const i=nq?norm(text).indexOf(nq):-1;
@@ -216,6 +230,10 @@ function render(){
     a.append(m,h);
     String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q)});
     if(p.sample){const s=document.createElement("span");s.className="sample";s.textContent="Exemplo, pode apagar";m.append(s)}
+    const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
+    up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
+    up.onclick=()=>{up.classList.add("go");toTop();setTimeout(()=>up.classList.remove("go"),600)};
+    a.append(up);
     if(canWrite){
       const t=document.createElement("div");t.className="tools";
       const eb=document.createElement("button");eb.textContent="Editar";eb.onclick=()=>openForm(p);
