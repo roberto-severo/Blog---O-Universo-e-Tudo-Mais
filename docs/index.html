@@ -147,7 +147,7 @@ footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
   <div class="wrap">
     <div>
       <p class="lede">Memórias, causos do dia a dia e conclusões precipitadas sobre a vida. Tudo passado pelo filtro da cabeça do Roberto, <i>que nem sempre está calibrado.</i></p>
-      <p class="stamp" id="joke" style="margin:0">A foto ao lado muda a cada visita.</p>
+      <p class="stamp" id="joke" style="margin:0">Cada recarga, uma foto. Cada foto, um clássico. Cada clássico, uma desculpa para não escrever.</p>
     </div>
     <figure class="photo" id="photo">
       <div class="baroque laca"><div class="frame" id="frame"><img id="pic" alt=""></div><i class="orn tl"></i><i class="orn tr"></i><i class="orn bl"></i><i class="orn br"></i><i class="shell"></i><i class="shell b"></i></div>
@@ -374,74 +374,6 @@ function showPic(){
     const c=$("cap");c.textContent="";const b=document.createElement("b");b.textContent=who;c.append(b,", "+what+", "+when);
   },fr.classList.length?0:0);
 }
-const JOKES=["A foto ao lado muda a cada recarga. Não é indecisão, é curadoria.",
- "Recarregue a página e a foto ao lado muda. É o único botão de reiniciar que funciona por aqui.",
- "A imagem ao lado é sorteada a cada visita, igual humor de segunda-feira.",
- "Aperte F5 e ganhe outra foto clássica. Infelizmente, não funciona com a vida.",
- "A foto ao lado troca a cada refresh. O autor continua o mesmo, sinto muito.",
- "Cada recarga traz uma foto nova ao lado. É o mais perto de viajar no tempo que este blog oferece.",
- "A imagem ao lado é aleatória. Qualquer significado profundo é coincidência, ou culpa sua.",
- "Recarregue e a foto muda. A próxima também será em preto e branco: sou coerente em alguma coisa.",
- "A foto ao lado foi escolhida por sorteio. Mais democrático que muita eleição de síndico.",
- "Não gostou da foto? Recarregue. Aqui, ao contrário da família, dá para trocar.",
- "A imagem ao lado muda a cada visita. Já o preço do café só sobe.",
- "Recarregue a página para ver outra foto. Os boletos, infelizmente, continuam os mesmos.",
- "A foto ao lado é um bingo: cada recarga, uma pedra nova. Ninguém ganha nada, mas é divertido.",
- "Cada vez que você recarrega, um fotógrafo do século XIX ganha mais uma visualização. Ele agradece, lá de onde estiver.",
- "A imagem ao lado se renova a cada visita. Quem dera o meu joelho.",
- "Recarregue e a foto muda. Prometo que não é o algoritmo tentando te vender nada.",
- "A foto ao lado é sorteada a cada acesso. Feito amigo secreto, só que sem a meia de presente.",
- "Atualize a página e a foto troca. Se a foto não mudou, a culpa é do acaso, não minha.",
- "A foto ao lado muda a cada recarga. É a minha versão de redecorar a sala sem mover um móvel.",
- "Cada recarga, uma foto. Cada foto, um clássico. Cada clássico, uma desculpa para não escrever.",
- "A foto ao lado tem prazo de validade: dura até você apertar F5.",
- "Recarregue a página: a foto muda, o texto não, e o autor finge que planejou tudo.",
- "A imagem ao lado é sorteada. Foi o mais perto que cheguei de ter uma galeria de arte.",
- "Toda vez que a página recarrega, a foto troca. Toda vez que eu recarrego, só o cansaço aumenta.",
- "A foto ao lado é um sorteio honesto. Não aceito suborno, mas aceito café.",
- "Recarregue e veja outra foto. É mais barato que ir a um museu e não tem fila no banheiro.",
- "A imagem ao lado troca a cada visita, como as minhas certezas aos domingos.",
- "Aperte F5 e a foto muda. Aperte de novo e muda outra vez. Pronto, você já sabe brincar.",
- "A foto ao lado é aleatória. Igual ao lugar onde eu deixo as chaves.",
- "Cada recarga sorteia uma foto nova. Se aparecer a mesma, é sinal. Não sei de quê, mas é sinal.",
- "A imagem ao lado muda a cada visita. Este parágrafo, não. Ele é teimoso.",
- "Recarregue a página e troque a foto. O controle remoto da TV, esse continua sumido.",
- "A foto ao lado foi escolhida pelo destino, com uma ajudinha do Math.random().",
- "Cada visita, uma foto. É o meu jeito de dizer que estava com saudade sem parecer carente.",
- "A imagem ao lado se troca sozinha a cada recarga. Quem me dera fazer isso com a roupa de cama.",
- "Recarregue e ganhe outra fotografia célebre. Sem frete, sem taxa, sem cadastro.",
- "A foto ao lado é sorteada a cada acesso. Repetição só acontece por ironia do universo.",
- "Atualize a página para ver outra foto. Atualizar a vida eu ainda estou aprendendo.",
- "A imagem ao lado muda a cada recarga. É mais pontual que o ônibus da minha rua.",
- "A foto ao lado é diferente a cada visita. Não posso dizer o mesmo do meu almoço.",
- "Recarregue a página: outra foto, a mesma vontade de procrastinar.",
- "A imagem ao lado troca a cada refresh. Nenhum fotógrafo foi consultado, todos já morreram faz tempo.",
- "A foto ao lado é sorteada. Se você ficar recarregando só para ver todas, saiba que eu também fiz isso.",
- "Cada recarga muda a foto ao lado. A minha opinião sobre abacaxi na pizza, essa nunca muda.",
- "A foto ao lado muda a cada visita. Considere isso o papel de parede rotativo da minha cabeça.",
- "Recarregue e a imagem troca. É como zapear canais, só que todos passam filme antigo.",
- "A foto ao lado é aleatória e em preto e branco, porque colorido eu já sou demais.",
- "Toda recarga sorteia uma foto nova. O sorteio é justo; a vida, nem sempre.",
- "A imagem ao lado muda a cada acesso. Pense nela como uma janela que dá para outro século.",
- "Recarregue a página e a foto troca. O texto ao lado finge que não viu.",
- "A foto ao lado é sorteada a cada visita. Feito sabor de pastel de feira: nunca se sabe o que vem.",
- "Aperte F5 e veja outra foto. Se nada mudar, pode ter sido o universo pregando uma peça.",
- "A imagem ao lado é diferente a cada recarga. A minha cara no espelho de manhã, infelizmente, é sempre a mesma.",
- "Cada visita, uma foto clássica. É cultura de graça, e eu nem cobro entrada.",
- "A foto ao lado muda quando você recarrega. Mudar de ideia é comigo, mudar de foto é com o navegador.",
- "Recarregue a página e a foto troca. Cuidado: vicia mais que abrir a geladeira sem fome.",
- "A imagem ao lado é sorteada. Eu queria uma foto minha ali, mas o júri foi unânime.",
- "A foto ao lado troca a cada visita. Se você já viu todas, parabéns, recarregou demais.",
- "Cada recarga traz outra imagem ao lado. É o mais próximo de um sorteio que eu ganhei na vida.",
- "A foto ao lado muda a cada refresh. O Wi-Fi da casa da minha tia, nem com reza.",
- "Recarregue e veja outra foto. Garanto que nenhuma delas é minha foto 3x4 do RG.",
- "A imagem ao lado é aleatória. Já a vontade de comer um pãozinho às cinco da tarde é constante."];
-{/* sacola embaralhada: passa por todas as frases antes de repetir */
- let bag=[];try{bag=JSON.parse(localStorage.getItem("sacolaPiadas")||"[]")}catch(e){}
- bag=Array.isArray(bag)?bag.filter(i=>Number.isInteger(i)&&i>=0&&i<JOKES.length):[];
- if(!bag.length){bag=JOKES.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[bag[i],bag[k]]=[bag[k],bag[i]]}}
- const j=bag.pop();try{localStorage.setItem("sacolaPiadas",JSON.stringify(bag))}catch(e){}
- $("joke").textContent=JOKES[j];}
 $("next").onclick=()=>{$("frame").classList.remove("on");setTimeout(showPic,900)};
 showPic();
 (async()=>{
