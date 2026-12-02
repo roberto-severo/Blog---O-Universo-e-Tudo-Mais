@@ -1,0 +1,224 @@
+<title>O Universo e Tudo Mais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, bem-humorado, pessoal, com cara de filme noir
+   IDEA cartaz de filme noir: preto absoluto, uma foto clássica emoldurada, letreiro em Bodoni
+    PICTURE uma fotografia célebre em preto e branco, sorteada a cada visita, surgindo do escuro com zoom lento
+   COLOUR preto #0a0a0a, branco #fafafa, um cinza só para metadados
+   TYPE Bodoni Moda 900 para títulos + Newsreader para o texto, Manrope nos controles
+   LAYOUT capa preta: título à esquerda e cena à direita; abaixo, papel branco com crônicas em coluna de leitura; no celular, título, cena, crônicas */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#5e5e5e,#9a9a9a);--card:light-dark(#ffffff,#111111);--line:light-dark(#0a0a0a,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.cover{background:#0a0a0a;color:#fafafa;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);border-bottom:1px solid #2a2a2a}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
+h1{font:900 clamp(44px,7vw,84px)/0.98 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.025em;margin:0 0 22px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:28em;margin:0 0 24px;color:#d8d8d8}
+.lede i{color:#fff}
+.stamp{display:inline-block;border-top:1px solid #fafafa;padding-top:10px;font:500 14px/1.3 Manrope,sans-serif;color:#bdbdbd}
+.photo{margin:0;display:grid;gap:12px;justify-items:end}
+.frame{position:relative;overflow:hidden;width:100%;max-height:460px;background:#000;aspect-ratio:4/3;box-shadow:0 0 0 1px #2a2a2a}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease,transform 26s cubic-bezier(.2,.6,.2,1)}
+.frame.on img{opacity:1;transform:scale(1)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+figcaption{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;font:italic 400 15px/1.4 "Newsreader",serif;color:#bdbdbd;opacity:0;transition:opacity 1.2s ease .9s}
+.frame.on+figcaption{opacity:1}
+figcaption b{font-style:normal;font-weight:600;color:#fafafa}
+.cover .again{border:0;border-bottom:1px solid #6a6a6a;color:#bdbdbd;padding:6px 0;min-height:32px;font:500 13px Manrope,sans-serif;background:none}
+.cover .again:hover{color:#fff;border-bottom-color:#fff;background:none}
+@media(prefers-reduced-motion:reduce){.frame img,figcaption{transition:opacity .4s}.frame img{transform:none}}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 18px}
+button{font:700 15px/1 Manrope,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;padding:11px 16px;min-height:44px;cursor:pointer}
+.tags button{border:0;border-bottom:2px solid transparent;padding:11px 0;font-weight:500;color:var(--soft)}
+.tags button:hover{color:var(--ink)}
+.tags button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+button:not(.tags button):hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.write{background:var(--ink);color:var(--bg)}
+.write:hover{background:transparent!important;color:var(--ink)!important}
+.count{font:500 14px Manrope,sans-serif;color:var(--soft)}
+.posts{display:grid;gap:0;max-width:760px}
+.post{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line);position:relative}
+.post:first-child{padding-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 14px Manrope,sans-serif;color:var(--soft);margin-bottom:10px}
+.chip{background:var(--ink);color:var(--bg);padding:3px 9px;font-weight:700}
+.post h2{font:900 clamp(28px,3.8vw,40px)/1.05 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.02em;margin:0 0 16px}
+.post p{margin:0 0 .9em;max-width:62ch}
+.post p:first-of-type::first-letter{font:900 3.1em/0.82 "Bodoni Moda",serif;float:left;margin:6px 10px 0 0}
+.sample{display:inline-block;font:700 13px Manrope,sans-serif;border:1.5px dashed var(--ink);padding:3px 8px}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools button{font-size:14px;min-height:40px;padding:8px 14px;border-width:1px}
+.empty{max-width:760px;border:1.5px dashed var(--line);padding:36px;font-size:19px}
+.empty b{font-family:"Bodoni Moda",serif;font-weight:900}
+dialog{border:1.5px solid var(--line);border-radius:0;padding:0;width:min(720px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+form{padding:clamp(18px,4vw,32px);display:grid;gap:14px}
+form h3{font:900 30px/1.05 "Bodoni Moda",serif;margin:0}
+label{font:700 14px Manrope,sans-serif;display:grid;gap:6px}
+input,textarea,select{font:16px/1.5 "Newsreader",Georgia,serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0;padding:10px 12px;width:100%}
+textarea{min-height:260px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.err{font:700 14px Manrope,sans-serif;margin:0}
+footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
+@media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-height:320px}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <h1>O Universo e Tudo Mais</h1>
+      <p class="lede">Memórias, causos do dia a dia e conclusões precipitadas sobre a vida. Tudo passado pelo filtro da cabeça do Roberto, <i>que nem sempre está calibrado.</i></p>
+      <span class="stamp">Edição permanente, sem prazo de validade</span>
+    </div>
+    <figure class="photo" id="photo">
+      <div class="frame" id="frame"><img id="pic" alt=""></div>
+      <figcaption><span id="cap"></span><button type="button" id="next" class="again">Outra imagem</button></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <div class="tags" id="tags" role="group" aria-label="Filtrar por assunto"></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="count" id="count"></span><button class="write" id="writeBtn" hidden>Escrever crônica</button></div>
+    </div>
+    <div class="posts" id="posts"><p class="count">Abrindo o almanaque…</p></div>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Escrito sem pressa e sem revisão de ninguém. Qualquer semelhança com a realidade é culpa da realidade.</div></footer>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3 id="formTitle">Nova crônica</h3>
+    <label for="fTitle">Título<input id="fTitle" required maxlength="140" placeholder="Ex.: O dia em que o micro-ondas me julgou"></label>
+    <div class="row">
+      <label for="fTag">Assunto<select id="fTag"></select></label>
+      <label for="fDate">Data<input id="fDate" type="date" required></label>
+    </div>
+    <label for="fBody">Texto<textarea id="fBody" required placeholder="Deixe uma linha em branco entre os parágrafos."></textarea></label>
+    <p class="err" id="fErr" hidden></p>
+    <div class="actions"><button type="button" id="cancel">Cancelar</button><button type="submit" class="write" id="save">Publicar</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const TAGS=["Cotidiano","Lembranças","O universo e tudo mais","Teorias sem comprovação"];
+const $=id=>document.getElementById(id);
+const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
+let posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
+const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
+$("fTag").innerHTML=TAGS.map(t=>`<option>${t}</option>`).join("");
+
+function renderTags(){
+  tagsEl.innerHTML="";
+  ["Todos",...TAGS].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",String(t===filter));b.onclick=()=>{filter=t;renderTags();render()};tagsEl.append(b)});
+}
+
+function render(){
+  if(!loaded)return;
+  const list=posts.filter(p=>filter==="Todos"||p.tag===filter).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0));
+  countEl.textContent=list.length===1?"1 crônica":list.length+" crônicas";
+  postsEl.innerHTML="";
+  if(!list.length){
+    const e=document.createElement("div");e.className="empty";
+    e.innerHTML=posts.length?"<b>Nada por aqui.</b> Esse assunto ainda não rendeu história.":"<b>Página em branco.</b> O universo está quieto por enquanto.";
+    postsEl.append(e);return;
+  }
+  for(const p of list){
+    const a=document.createElement("article");a.className="post";
+    const m=document.createElement("div");m.className="meta";
+    const c=document.createElement("span");c.className="chip";c.textContent=p.tag||"Cotidiano";
+    const d=document.createElement("span");d.textContent=fmt(p.date)+" · "+mins(p.body)+" min de leitura";
+    m.append(c,d);
+    const h=document.createElement("h2");h.textContent=p.title||"Sem título";
+    a.append(m,h);
+    String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q)});
+    if(p.sample){const s=document.createElement("span");s.className="sample";s.textContent="Exemplo, pode apagar";m.append(s)}
+    if(canWrite){
+      const t=document.createElement("div");t.className="tools";
+      const eb=document.createElement("button");eb.textContent="Editar";eb.onclick=()=>openForm(p);
+      const db2=document.createElement("button");db2.textContent="Apagar";
+      db2.onclick=async()=>{if(db2.dataset.sure){db2.disabled=true;try{await col.doc(p.id).delete()}catch(e){db2.textContent="Não deu, tente de novo";db2.disabled=false;delete db2.dataset.sure}}else{db2.dataset.sure="1";db2.textContent="Apagar mesmo?";setTimeout(()=>{if(db2.isConnected){delete db2.dataset.sure;db2.textContent="Apagar"}},4000)}};
+      t.append(eb,db2);a.append(t);
+    }
+    postsEl.append(a);
+  }
+}
+
+function openForm(p){
+  editing=p||null;
+  $("formTitle").textContent=p?"Editar crônica":"Nova crônica";
+  $("fTitle").value=p?p.title||"":"";
+  $("fTag").value=p?p.tag||TAGS[0]:TAGS[0];
+  $("fDate").value=p?p.date||"":new Date().toISOString().slice(0,10);
+  $("fBody").value=p?p.body||"":"";
+  $("fErr").hidden=true;
+  try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}
+}
+$("writeBtn").onclick=()=>openForm();
+$("cancel").onclick=()=>dlg.close();
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const data={title:$("fTitle").value.trim(),tag:$("fTag").value,date:$("fDate").value,body:$("fBody").value.trim(),sample:false};
+  if(!data.title||!data.body||!data.date)return;
+  const btn=$("save");btn.disabled=true;
+  try{
+    if(editing)await col.doc(editing.id).update(data);
+    else await col.add({...data,createdAt:Date.now()});
+    dlg.close();
+  }catch(err){$("fErr").textContent="Não consegui salvar. Seu texto continua aqui, tente de novo.";$("fErr").hidden=false}
+  btn.disabled=false;
+});
+
+renderTags();
+const PICS=[
+ ["lange.jpg","Dorothea Lange","Casa abandonada no Dust Bowl","c. 1935–1940",1024/788],
+ ["muybridge.jpg","Eadweard Muybridge","Locomoção animal: gato doméstico","1887",1024/510],
+ ["osullivan.jpg","Timothy O’Sullivan","Black Cañon, rio Colorado","1871",1024/750],
+ ["beato.jpg","Felice Beato","Barcos no rio, Nagasaki","c. 1865",1024/819],
+ ["braun.jpg","Adolphe Braun","Paisagem alpina","1865–1870",1024/484],
+ ["emerson.jpg","Peter Henry Emerson","Uma pastoral de março, Suffolk","1888",1024/498],
+ ["azari.jpg","Fedele Azari","Avião visto de cima","1914–1929",1024/717]
+];
+let picIdx=-1;
+function showPic(){
+  let last=-1;try{last=+(localStorage.getItem("ultimaFoto")??-1)}catch(e){}
+  if(picIdx<0)picIdx=last;
+  let i;do{i=Math.floor(Math.random()*PICS.length)}while(PICS.length>1&&i===picIdx);
+  picIdx=i;try{localStorage.setItem("ultimaFoto",String(i))}catch(e){}
+  const [f,who,what,when,ratio]=PICS[i],fr=$("frame"),img=$("pic");
+  fr.classList.remove("on");
+  setTimeout(()=>{
+    fr.style.aspectRatio=String(ratio);
+    img.alt=what+", de "+who;
+    img.onload=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>fr.classList.add("on")));
+    img.src="img/"+f;
+    const c=$("cap");c.textContent="";const b=document.createElement("b");b.textContent=who;c.append(b,", "+what+", "+when);
+  },fr.classList.length?0:0);
+}
+$("next").onclick=()=>{$("frame").classList.remove("on");setTimeout(showPic,900)};
+showPic();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){postsEl.innerHTML='<div class="empty"><b>O almanaque demorou.</b> Recarregue a página daqui a pouco.</div>'}},10000);
+  const db=await window.claude?.use?.("db");
+  const user=await window.claude?.use?.("user");
+  if(!db){clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Fechado para balanço.</b> Abra esta página logado no Claude para ler as crônicas.</div>';return}
+  canWrite=!!((await user?.canEdit?.())??false);
+  $("writeBtn").hidden=!canWrite;
+  col=db.collection("posts");
+  col.onSnapshot(s=>{clearTimeout(timer);loaded=true;posts=s.docs.map(d=>({id:d.id,...d.data()}));render()},
+    ()=>{clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'});
+})();
+}
+</script>
