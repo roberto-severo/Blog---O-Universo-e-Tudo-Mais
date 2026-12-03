@@ -23,6 +23,10 @@
   "createdAt": 1763600000000,
   "sample": false,
   "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"57\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"60\" r=\"53\" fill=\"#d6cdf0\" stroke=\"#111\" stroke-width=\".8\"/><g stroke=\"#111\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 92h92\" stroke-width=\"1.2\"/><path d=\"M40 40q0-10 12-10t12 10\" fill=\"none\" stroke-width=\"3\"/><path d=\"M24 50h56l-4 42H28z\" fill=\"#fbfaf6\" stroke-width=\"2\"/><path d=\"M24 50h56v6H24z\" fill=\"#111\" stroke-width=\"1.5\"/><path d=\"M28 62l3 30M34 62l2 30M70 62l-2 30M76 62l-3 30\" stroke=\"#888\" stroke-width=\".7\"/><path d=\"M36 70q5-5 10 0q-5 4-10 0zM58 70q5-5 10 0q-5 4-10 0z\" fill=\"#fbfaf6\" stroke-width=\"1.3\"/><circle cx=\"42.5\" cy=\"70\" r=\"2\" fill=\"#111\"/><circle cx=\"64.5\" cy=\"70\" r=\"2\" fill=\"#111\"/><path d=\"M35 65l11 1.5M57 66.5l11-1.5\" stroke-width=\"1.6\"/><path d=\"M46 82q6 3 12 0\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M22 50q-2-9 10-10h40q12 1 10 10z\" fill=\"#222\" stroke-width=\"1.5\"/><path d=\"M34 40q0-14 18-14t18 14\" fill=\"#333\" stroke-width=\"1.5\"/><path d=\"M34 37h36\" stroke=\"#d6cdf0\" stroke-width=\"3\"/><rect x=\"84\" y=\"46\" width=\"14\" height=\"32\" rx=\"5\" fill=\"#fbfaf6\" stroke-width=\"1.8\"/><rect x=\"83\" y=\"42\" width=\"16\" height=\"6\" rx=\"2\" fill=\"#111\" stroke-width=\"1.2\"/><path d=\"M84 56h14M84 68h14\" stroke-width=\"1\"/><path d=\"M91 78q-1 3 1 5q2 3-1 4q-3-1-1-4q1-2 1-5z\" fill=\"#7a5cc8\" stroke-width=\"1\"/><path d=\"M80 92q10-7 22 0q-2 3-11 3t-11-3z\" fill=\"#e9d7a8\" stroke-width=\"1.3\"/><circle cx=\"90\" cy=\"91\" r=\"2.6\" fill=\"#7a5cc8\" stroke=\"none\"/></g></svg>",
-  "legenda": ""
+  "legenda": "",
+  "nota": {
+   "media": 3.0,
+   "n": 1
+  }
  }
 ]
