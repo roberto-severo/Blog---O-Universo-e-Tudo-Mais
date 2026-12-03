@@ -131,6 +131,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .escala:not(.ro) button:hover .b{border-color:var(--ink)}
 .escala.ro button{cursor:default}
 .nota .info{font-variant-numeric:tabular-nums}
+.esq{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.ouvir{display:inline-flex;align-items:center;gap:6px;border:0!important;border-bottom:1px solid var(--soft)!important;background:none!important;color:var(--soft)!important;padding:4px 0!important;min-height:32px;font:500 12px/1 Manrope,sans-serif;opacity:.8}
+.ouvir:hover,.ouvir[aria-pressed=true]{opacity:1;color:var(--ink)!important;border-bottom-color:var(--ink)!important}
+.ouvir svg{width:14px;height:14px}
 .visitas{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 13px/1 Manrope,sans-serif;color:#bdbdbd}
 .visitas[hidden]{display:none}
 .odo{display:inline-flex;gap:2px}
@@ -348,6 +352,30 @@ function mostrarVisitas(total){
   odo.setAttribute("aria-label",Math.round(total).toLocaleString("pt-BR"));
   box.hidden=false;
 }
+// ouvir a crônica: voz do próprio aparelho (Web Speech), um parágrafo por vez
+let lendo=null;
+const SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function vozPt(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+function pararLeitura(){try{speechSynthesis.cancel()}catch(e){}const id=lendo;lendo=null;document.querySelectorAll('.ouvir[aria-pressed="true"]').forEach(b=>marcarOuvir(b,false))}
+function marcarOuvir(b,on){b.setAttribute("aria-pressed",String(on));b.innerHTML=SOM;const t=document.createElement("span");t.textContent=on?"Parar":"Ouvir";b.append(t)}
+function botaoOuvir(p){
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return null;
+  const b=document.createElement("button");b.type="button";b.className="ouvir";b.title="Ouvir a crônica pelo alto-falante";
+  marcarOuvir(b,lendo===p.id);
+  b.onclick=()=>{
+    if(lendo===p.id){pararLeitura();return}
+    pararLeitura();lendo=p.id;marcarOuvir(b,true);
+    const partes=[p.title||""].concat(String(p.body||"").split(/\n\s*\n/)).map(x=>x.trim()).filter(Boolean);
+    const voz=vozPt();
+    partes.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";if(voz)u.voice=voz;u.rate=1;
+      if(i===partes.length-1)u.onend=()=>{if(lendo===p.id){lendo=null;marcarOuvir(b,false)}};
+      u.onerror=()=>{if(lendo===p.id){lendo=null;marcarOuvir(b,false)}};
+      speechSynthesis.speak(u)});
+  };
+  return b;
+}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+window.addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
 function render(){
   if(!loaded)return;
   const nq=norm(query.trim());
@@ -378,7 +406,7 @@ function render(){
     const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
     up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
     up.onclick=()=>{up.classList.add("go");toTop();setTimeout(()=>up.classList.remove("go"),600)};
-    const fim=document.createElement("div");fim.className="fim";if(NOTAS_ATIVAS)fim.append(escala(p));fim.append(up);a.append(fim);
+    const fim=document.createElement("div");fim.className="fim";const esq=document.createElement("div");esq.className="esq";if(NOTAS_ATIVAS)esq.append(escala(p));const ov=botaoOuvir(p);if(ov)esq.append(ov);if(esq.childNodes.length)fim.append(esq);fim.append(up);a.append(fim);
     if(canWrite){
       const t=document.createElement("div");t.className="tools";
       if(sampler){const nb=document.createElement("button");nb.textContent=p.art?"Novo desenho":"Criar desenho";nb.disabled=!!drawing[p.id];nb.onclick=()=>makeArt(p.id,p.title,p.tag,p.body);t.append(nb)}
