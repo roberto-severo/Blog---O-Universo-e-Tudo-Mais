@@ -105,6 +105,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .totop.go .hand{transform:translateY(-40px) scale(1.1);transition:transform .35s cubic-bezier(.5,-0.4,.7,1)}
 @media(prefers-reduced-motion:reduce){.totop .hand,.totop.go .hand{transition:none;transform:none}}
 .tools button{font-size:14px;min-height:40px;padding:8px 14px;border-width:1px}
+.fim{display:flex;align-items:flex-end;justify-content:flex-end;gap:16px 32px;flex-wrap:wrap;margin-top:22px}
+.fim .totop{margin:0}
+.nota{display:grid;gap:6px;font:500 13px/1.2 Manrope,sans-serif;color:var(--soft)}
+.nota .lbl{font:italic 400 15px/1.2 "Newsreader",serif;color:var(--soft)}
+.escala{display:flex;align-items:flex-end;gap:5px}
+.escala button{border:0!important;background:none!important;padding:0 2px!important;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:var(--soft)!important;font:700 11px/1 Manrope,sans-serif}
+.escala .b{display:block;width:16px;border:1.5px solid var(--ink);background:transparent;transition:background .2s,transform .2s}
+.escala button[data-n="0"] .b{height:6px;border-radius:50%;width:10px}
+.escala button.on .b{background:var(--ink)}
+.escala button.mine .b{background:var(--c,var(--ink));border-color:var(--ink)}
+.escala button.mine,.escala button.on{color:var(--ink)!important}
+.escala:not(.ro) button:hover .b{transform:translateY(-3px)}
+.escala.ro button{cursor:default}
+.nota .info{font-variant-numeric:tabular-nums}
 .empty{max-width:760px;border:1.5px dashed var(--line);padding:36px;font-size:19px}
 .empty b{font-family:"Bodoni Moda",serif;font-weight:900}
 dialog{border:1.5px solid var(--line);border-radius:0;padding:0;width:min(720px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
@@ -233,6 +247,7 @@ function hl(el,text,nq){
   el.append(text.slice(0,i),m,text.slice(i+nq.length));
 }
 const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
+let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
 let sampler=null,drawing={},query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
 const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
 const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
@@ -243,6 +258,42 @@ function renderTags(){
   ["Todos",...TAGS].forEach(t=>{const b=document.createElement("button");b.textContent=t;if(TAGCOL[t]){b.dataset.c="1";b.style.setProperty("--c",TAGCOL[t])}b.setAttribute("aria-pressed",String(t===filter));b.onclick=()=>{filter=t;renderTags();render()};tagsEl.append(b)});
 }
 
+function escala(p){
+  const box=document.createElement("div");box.className="nota";
+  const ag=notas[p.id]||p.nota||{media:null,n:0};
+  const meu=mine[p.id];const temMeu=typeof meu==="number";
+  const lbl=document.createElement("span");lbl.className="lbl";
+  lbl.textContent=canVote?(temMeu?"Sua nota (toque de novo para tirar)":"Que nota esta crônica merece?"):"Nota dos leitores";
+  const row=document.createElement("div");row.className="escala"+(canVote?"":" ro");
+  row.setAttribute("role","group");row.setAttribute("aria-label","Nota de 0 a 5");
+  const ref=temMeu?meu:(ag.n?Math.round(ag.media):-1);
+  for(let n=0;n<=5;n++){
+    const b=document.createElement("button");b.type="button";b.dataset.n=n;
+    const bar=document.createElement("i");bar.className="b";if(n>0)bar.style.height=(8+n*6)+"px";
+    const num=document.createElement("span");num.textContent=n;b.append(bar,num);
+    if(n>0&&n<=ref||n===0&&ref===0)b.classList.add(temMeu?"mine":"on");
+    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.disabled=!!voting[p.id];b.onclick=()=>votar(p.id,n)}
+    else{b.disabled=true;b.setAttribute("aria-hidden","true")}
+    row.append(b);
+  }
+  const info=document.createElement("span");info.className="info";
+  info.textContent=ag.n?("média "+ag.media.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" · "+ag.n+(ag.n===1?" nota":" notas")):"ainda sem notas";
+  box.append(lbl,row,info);return box;
+}
+async function votar(pid,n){
+  if(!notasCol||!myId||voting[pid])return;
+  const novo={...mine};if(novo[pid]===n)delete novo[pid];else novo[pid]=n;
+  voting[pid]=true;const antes=mine;mine=novo;render();
+  try{await notasCol.doc(myId).set({v:novo})}catch(e){mine=antes}
+  voting[pid]=false;render();
+}
+function contar(docs){
+  const soma={};mine={};
+  for(const d of docs){const v=(d.data()||{}).v||{};
+    if(d.id===myId)mine={...v};
+    for(const [k,x] of Object.entries(v)){if(typeof x!=="number"||x<0||x>5)continue;(soma[k]=soma[k]||{t:0,n:0});soma[k].t+=x;soma[k].n++}}
+  notas={};for(const [k,o] of Object.entries(soma))notas[k]={media:o.t/o.n,n:o.n};
+}
 function render(){
   if(!loaded)return;
   const nq=norm(query.trim());
@@ -270,7 +321,7 @@ function render(){
     const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
     up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
     up.onclick=()=>{up.classList.add("go");toTop();setTimeout(()=>up.classList.remove("go"),600)};
-    a.append(up);
+    const fim=document.createElement("div");fim.className="fim";fim.append(escala(p),up);a.append(fim);
     if(canWrite){
       const t=document.createElement("div");t.className="tools";
       if(sampler){const nb=document.createElement("button");nb.textContent=p.art?"Novo desenho":"Criar desenho";nb.disabled=!!drawing[p.id];nb.onclick=()=>makeArt(p.id,p.title,p.tag,p.body);t.append(nb)}
@@ -377,6 +428,10 @@ showPic();
   $("writeBtn").hidden=!canWrite;
   if(canWrite){try{sampler=await window.claude?.use?.("sample")}catch(e){sampler=null}}
   col=db.collection("posts");
+  try{myId=await user?.id?.()}catch(e){myId=null}
+  notasCol=db.collection("notas");
+  canVote=!!myId&&((await user?.can?.("data.write"))??true)!==false;
+  notasCol.onSnapshot(s=>{contar(s.docs);if(loaded)render()},()=>{canVote=false;if(loaded)render()});
   col.onSnapshot(s=>{clearTimeout(timer);loaded=true;posts=s.docs.map(d=>({id:d.id,...d.data()}));render()},
     ()=>{clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'});
 })();

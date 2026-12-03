@@ -3,7 +3,7 @@
 
 Uso: python3 scripts/sincronizar.py PASTA_DO_DUMP
 PASTA_DO_DUMP tem um JSON por crônica (como o ArtifactData salva com out_dir:
-<pasta>/posts/<id>.json). Gera docs/posts.json (lido pelo site público),
+<pasta>/posts/<id>.json, e as notas em <pasta>/notas/<pessoa>.json). Gera docs/posts.json (lido pelo site público),
 posts/<data>-<id>.md e posts/desenhos/<data>-<id>.svg, apagando os que
 não existem mais no Claude.
 """
@@ -28,6 +28,18 @@ for f in arquivos:
         "sample": bool(d.get("sample", False)),
         "art": d.get("art", "") if isinstance(d.get("art"), str) else "",
     })
+# notas dos leitores: <dump>/notas/<pessoa>.json com {"v": {id_da_cronica: 0..5}}
+soma = {}
+for f in sorted((dump / "notas").glob("*.json")):
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d = d.get("data", d)
+    for pid, x in (d.get("v") or {}).items():
+        if isinstance(x, (int, float)) and 0 <= x <= 5:
+            t = soma.setdefault(pid, [0, 0]); t[0] += x; t[1] += 1
+for p in posts:
+    if p["id"] in soma:
+        t, n = soma[p["id"]]
+        p["nota"] = {"media": round(t / n, 2), "n": n}
 posts.sort(key=lambda p: (p["date"], p["createdAt"]), reverse=True)
 
 docs = raiz / "docs"; docs.mkdir(exist_ok=True)
