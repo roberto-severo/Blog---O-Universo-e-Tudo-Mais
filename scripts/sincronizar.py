@@ -28,6 +28,7 @@ for f in arquivos:
         "sample": bool(d.get("sample", False)),
         "art": d.get("art", "") if isinstance(d.get("art"), str) else "",
         "foto": d.get("foto", "") if isinstance(d.get("foto"), str) else "",
+        "legenda": str(d.get("legenda", "") or "").strip(),
     })
 # notas dos leitores: <dump>/notas/<pessoa>.json com {"v": {id_da_cronica: 0..5}}
 # sem a pasta notas no dump, mantém as médias que já estavam publicadas
