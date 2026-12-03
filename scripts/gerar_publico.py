@@ -12,13 +12,24 @@ src = (raiz / "site" / "index.html").read_text(encoding="utf-8")
 inicio = "  const db=await window.claude?.use?.(\"db\");"
 fim = "    ()=>{clearTimeout(timer);postsEl.innerHTML='<div class=\"empty\"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'});"
 a, b = src.index(inicio), src.index(fim) + len(fim)
+# nome do site no GoatCounter (contador de visitas do site público); vazio = contador escondido
+GOATCOUNTER = ""
+
 publico = '''  canWrite=false;sampler=null;
+  const GC="__GC__";
+  if(/^[a-z0-9-]+$/.test(GC)){
+    const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter="https://"+GC+".goatcounter.com/count";document.head.append(sc);
+    fetch("https://"+GC+".goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null)
+      .then(j=>{const n=parseInt(String(j&&j.count||"").replace(/\\D/g,""),10);if(n>0)mostrarVisitas(n)}).catch(()=>{});
+  }
   try{
     const r=await fetch("posts.json",{cache:"no-cache"});
     if(!r.ok)throw new Error(r.status);
     const lista=await r.json();
     clearTimeout(timer);loaded=true;posts=Array.isArray(lista)?lista:[];render();
   }catch(e){clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'}'''
+publico = publico.replace("__GC__", GOATCOUNTER)
 corpo = src[:a] + publico + src[b:]
 if "window.claude" in corpo.replace('window.claude?.hot', ''):
     # só o carregamento muda; o resto da página não usa recursos do Claude
