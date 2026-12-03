@@ -296,6 +296,7 @@ function escala(p){
     row.append(b);
   }
   const info=document.createElement("span");info.className="info";
+  if(votoPublico&&temMeu&&!ag.n)info.textContent="sua nota: "+meu+" · a média aparece em algumas horas";else
   info.textContent=ag.n?("média "+ag.media.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" · "+ag.n+(ag.n===1?" nota":" notas")):"ainda sem notas";
   box.append(lbl,row,info);return box;
 }
