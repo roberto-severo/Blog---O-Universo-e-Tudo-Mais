@@ -67,7 +67,7 @@ cabeca = corpo[:titulo_fim]
 resto = corpo[titulo_fim:]
 html = ('<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-        '<meta name="description" content="Memórias, causos do dia a dia e conclusões precipitadas sobre a vida.">\n'
+        '<meta name="description" content="Memórias, histórias do dia a dia e conclusões precipitadas sobre a vida.">\n'
         + cabeca + '\n</head>\n<body>\n' + resto.strip() + '\n</body>\n</html>\n')
 docs = raiz / "docs"
 docs.mkdir(exist_ok=True)
