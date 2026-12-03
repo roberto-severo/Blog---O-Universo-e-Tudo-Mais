@@ -292,6 +292,8 @@ function hl(el,text,nq){
 const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
 let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
 // site público: votoPublico grava a nota fora do Claude; extraNotas[id]={t,n} soma votos vindos de lá
+// notas de 0 a 5: desligadas a pedido do Roberto (2026-12-03); troque para true para religar. Os votos guardados continuam no banco.
+const NOTAS_ATIVAS=false;
 let votoPublico=null,extraNotas={},buscarExtra=null;
 let assets=null,fotoNova=null,fotoRemover=false,fotoPrevUrl=null;
 const fotoSrc=p=>p.fotoArq?p.fotoArq:(/^[0-9a-f]{32}$/.test(String(p.foto||""))?"/_blob/"+p.foto:null);
@@ -383,7 +385,7 @@ function render(){
     const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
     up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
     up.onclick=()=>{up.classList.add("go");toTop();setTimeout(()=>up.classList.remove("go"),600)};
-    const fim=document.createElement("div");fim.className="fim";fim.append(escala(p),up);a.append(fim);
+    const fim=document.createElement("div");fim.className="fim";if(NOTAS_ATIVAS)fim.append(escala(p));fim.append(up);a.append(fim);
     if(canWrite){
       const t=document.createElement("div");t.className="tools";
       if(sampler){const nb=document.createElement("button");nb.textContent=p.art?"Novo desenho":"Criar desenho";nb.disabled=!!drawing[p.id];nb.onclick=()=>makeArt(p.id,p.title,p.tag,p.body);t.append(nb)}
