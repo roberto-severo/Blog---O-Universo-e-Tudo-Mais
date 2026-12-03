@@ -3,7 +3,7 @@
 
 Uso: python3 scripts/sincronizar.py PASTA_DO_DUMP
 PASTA_DO_DUMP tem um JSON por crônica (como o ArtifactData salva com out_dir:
-<pasta>/posts/<id>.json, e as notas em <pasta>/notas/<pessoa>.json). Gera docs/posts.json (lido pelo site público),
+<pasta>/posts/<id>.json, e as notas em <pasta>/notas/<pessoa>.json, e as imagens em <pasta>/fotos/<id>.jpg). Gera docs/posts.json (lido pelo site público),
 posts/<data>-<id>.md e posts/desenhos/<data>-<id>.svg, apagando os que
 não existem mais no Claude.
 """
@@ -27,6 +27,7 @@ for f in arquivos:
         "createdAt": d.get("createdAt", 0),
         "sample": bool(d.get("sample", False)),
         "art": d.get("art", "") if isinstance(d.get("art"), str) else "",
+        "foto": d.get("foto", "") if isinstance(d.get("foto"), str) else "",
     })
 # notas dos leitores: <dump>/notas/<pessoa>.json com {"v": {id_da_cronica: 0..5}}
 # sem a pasta notas no dump, mantém as médias que já estavam publicadas
@@ -50,6 +51,25 @@ for p in posts:
 posts.sort(key=lambda p: (p["date"], p["createdAt"]), reverse=True)
 
 docs = raiz / "docs"; docs.mkdir(exist_ok=True)
+
+# imagens das crônicas: o Claude guarda cada uma como asset (id de 32 letras/números).
+# Copie os arquivos baixados para <dump>/fotos/<id>.<ext>; os que já estão em docs/fotos ficam.
+import re, shutil
+pfotos = docs / "fotos"; pfotos.mkdir(exist_ok=True)
+usadas = set()
+for p in posts:
+    fid = p.pop("foto")
+    if not re.fullmatch(r"[0-9a-f]{32}", fid):
+        continue
+    destino = pfotos / f"{fid}.jpg"
+    novas = sorted((dump / "fotos").glob(f"{fid}*")) if (dump / "fotos").is_dir() else []
+    if novas:
+        shutil.copyfile(novas[0], destino)
+    if destino.exists():
+        p["fotoArq"] = f"fotos/{fid}.jpg"; usadas.add(destino)
+for velha in pfotos.glob("*"):
+    if velha not in usadas:
+        velha.unlink()
 (docs / "posts.json").write_text(json.dumps(posts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 pmd = raiz / "posts"; pdes = pmd / "desenhos"

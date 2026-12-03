@@ -54,6 +54,15 @@ figcaption{width:0;min-width:100%;display:flex;flex-wrap:wrap;justify-content:sp
 .baroque:has(.frame.on)+figcaption{opacity:1}
 figcaption b{font-style:normal;font-weight:600;color:#fafafa}
 .cover .rolar{display:block;margin-top:14px}
+.post .foto{float:right;width:min(44%,340px);margin:6px 0 16px 26px;padding:6px;background:var(--card);border:1px solid var(--line);box-shadow:4px 4px 0 var(--ink)}
+.post .foto img{display:block;width:100%;height:auto}
+.post .fim{clear:both}
+@media(max-width:600px){.post .foto{width:46%;margin-left:16px}}
+.fotoCampo{display:grid;gap:8px;font:700 14px Manrope,sans-serif}
+.fotoCampo .linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fotoCampo input[type=file]{border:1.5px dashed var(--ink);padding:10px;font:500 14px Manrope,sans-serif}
+.fotoCampo img{max-height:120px;max-width:200px;border:1px solid var(--line)}
+.fotoCampo .dica{font:400 13px Manrope,sans-serif;color:var(--soft)}
 .cover .again{border:0;border-bottom:1px solid #6a6a6a;color:#bdbdbd;padding:6px 0;min-height:32px;font:500 13px Manrope,sans-serif;background:none}
 .cover .again:hover{color:#fff;border-bottom-color:#fff;background:none}
 @media(prefers-reduced-motion:reduce){.frame img,figcaption{transition:opacity .4s}.frame img{transform:none}}
@@ -198,6 +207,11 @@ footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
       <label for="fTag">Assunto<select id="fTag"></select></label>
       <label for="fDate">Data<input id="fDate" type="date" required></label>
     </div>
+    <div class="fotoCampo" id="fotoCampo" hidden>
+      <label for="fFoto">Imagem (opcional)<input id="fFoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      <span class="dica">Aparece à direita, logo depois do primeiro parágrafo.</span>
+      <div class="linha" id="fFotoAtual" hidden><img id="fFotoPrev" alt="Imagem escolhida"><button type="button" id="fFotoRm">Tirar imagem</button></div>
+    </div>
     <label for="fBody">Texto<textarea id="fBody" required placeholder="Deixe uma linha em branco entre os parágrafos."></textarea></label>
     <p class="err" id="fErr" hidden></p>
     <div class="actions"><button type="button" id="cancel">Cancelar</button><button type="submit" class="write" id="save">Publicar</button></div>
@@ -269,6 +283,8 @@ const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
 let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
 // site público: votoPublico grava a nota fora do Claude; extraNotas[id]={t,n} soma votos vindos de lá
 let votoPublico=null,extraNotas={},buscarExtra=null;
+let assets=null,fotoNova=null,fotoRemover=false,fotoPrevUrl=null;
+const fotoSrc=p=>p.fotoArq?p.fotoArq:(/^[0-9a-f]{32}$/.test(String(p.foto||""))?"/_blob/"+p.foto:null);
 let sampler=null,drawing={},query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
 const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
 const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
@@ -349,7 +365,9 @@ function render(){
     m.append(c,d);
     const h=document.createElement("h2"),hs=document.createElement("span");hs.className="hi";hl(hs,p.title||"Sem título",nq);h.append(hs);
     a.append(m,h);
-    String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q)});
+    let npar=0;const fs=fotoSrc(p);
+    String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q);
+      if(++npar===1&&fs){const fg=document.createElement("figure");fg.className="foto";const im=document.createElement("img");im.src=fs;im.alt="Imagem da crônica "+(p.title||"");im.loading="lazy";im.onerror=()=>fg.remove();fg.append(im);a.append(fg)}});
     if(p.sample){const s=document.createElement("span");s.className="sample";s.textContent="Exemplo, pode apagar";m.append(s)}
     const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
     up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
@@ -375,9 +393,29 @@ function openForm(p){
   $("fDate").value=p?p.date||"":new Date().toISOString().slice(0,10);
   $("fBody").value=p?p.body||"":"";
   $("fErr").hidden=true;
+  fotoNova=null;fotoRemover=false;$("fFoto").value="";
+  $("fotoCampo").hidden=!assets;
+  mostrarPrev(p&&fotoSrc(p));
   try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}
 }
 $("writeBtn").onclick=()=>openForm();
+function mostrarPrev(src){
+  if(fotoPrevUrl){URL.revokeObjectURL(fotoPrevUrl);fotoPrevUrl=null}
+  $("fFotoAtual").hidden=!src;if(src)$("fFotoPrev").src=src;
+}
+// reduz a imagem no navegador (lado maior até 1600 px, JPEG) antes de enviar
+async function reduzir(file){
+  const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("blob")),"image/jpeg",.85));
+}
+$("fFoto").addEventListener("change",async()=>{
+  const f=$("fFoto").files[0];if(!f)return;
+  try{fotoNova=await reduzir(f);fotoRemover=false;mostrarPrev(null);fotoPrevUrl=URL.createObjectURL(fotoNova);$("fFotoAtual").hidden=false;$("fFotoPrev").src=fotoPrevUrl}
+  catch(e){fotoNova=null;$("fFoto").value="";$("fErr").textContent="Não consegui ler essa imagem. Tente um JPG ou PNG.";$("fErr").hidden=false}
+});
+$("fFotoRm").onclick=()=>{fotoNova=null;fotoRemover=true;$("fFoto").value="";mostrarPrev(null)};
 $("cancel").onclick=()=>dlg.close();
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -385,10 +423,14 @@ $("form").addEventListener("submit",async e=>{
   if(!data.title||!data.body||!data.date)return;
   const btn=$("save");btn.disabled=true;
   try{
+    const velha=editing&&editing.foto;
+    if(fotoNova&&assets){const up=await assets.upload(fotoNova,{type:"image/jpeg"});data.foto=up.id}
+    else if(fotoRemover)data.foto="";
     let id,needArt=true;
     if(editing){id=editing.id;needArt=!editing.art||editing.title!==data.title;await col.doc(id).update(data)}
     else{const ref=await col.add({...data,createdAt:Date.now()});id=ref.id}
     dlg.close();
+    if(velha&&data.foto!==undefined&&data.foto!==velha&&assets){assets.delete(velha).catch(()=>{})}
     if(needArt)makeArt(id,data.title,data.tag,data.body);
   }catch(err){$("fErr").textContent="Não consegui salvar. Seu texto continua aqui, tente de novo.";$("fErr").hidden=false}
   btn.disabled=false;
@@ -459,7 +501,8 @@ showPic();
   if(!db){clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Fechado para balanço.</b> Abra esta página logado no Claude para ler as crônicas.</div>';return}
   canWrite=!!((await user?.canEdit?.())??false);
   $("writeBtn").hidden=!canWrite;
-  if(canWrite){try{sampler=await window.claude?.use?.("sample")}catch(e){sampler=null}}
+  if(canWrite){try{sampler=await window.claude?.use?.("sample")}catch(e){sampler=null}
+    try{assets=await window.claude?.use?.("assets")}catch(e){assets=null}}
   col=db.collection("posts");
   try{myId=await user?.id?.()}catch(e){myId=null}
   notasCol=db.collection("notas");
