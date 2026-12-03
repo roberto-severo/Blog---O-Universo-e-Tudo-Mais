@@ -29,7 +29,14 @@ for f in arquivos:
         "art": d.get("art", "") if isinstance(d.get("art"), str) else "",
     })
 # notas dos leitores: <dump>/notas/<pessoa>.json com {"v": {id_da_cronica: 0..5}}
+# sem a pasta notas no dump, mantém as médias que já estavam publicadas
 soma = {}
+if not (dump / "notas").is_dir():
+    antigo = raiz / "docs" / "posts.json"
+    if antigo.exists():
+        for q in json.loads(antigo.read_text(encoding="utf-8")):
+            if isinstance(q.get("nota"), dict) and q["nota"].get("n"):
+                soma[q["id"]] = [q["nota"]["media"] * q["nota"]["n"], q["nota"]["n"]]
 for f in sorted((dump / "notas").glob("*.json")):
     d = json.loads(f.read_text(encoding="utf-8"))
     d = d.get("data", d)
