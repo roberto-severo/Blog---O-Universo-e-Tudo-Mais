@@ -119,6 +119,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .escala:not(.ro) button:hover .b{transform:translateY(-3px)}
 .escala.ro button{cursor:default}
 .nota .info{font-variant-numeric:tabular-nums}
+.visitas{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 13px/1 Manrope,sans-serif;color:#bdbdbd}
+.visitas[hidden]{display:none}
+.odo{display:inline-flex;gap:2px}
+.odo span{display:inline-grid;place-items:center;min-width:17px;height:24px;padding:0 3px;background:#1c1c1c;border:1px solid #4a4a4a;color:#fafafa;font:700 14px/1 "Bodoni Moda",Georgia,serif;font-variant-numeric:tabular-nums}
+.odo span.sep{min-width:0;background:none;border:0;padding:0 1px;color:#8a8a8a}
+@media(max-width:720px){.visitas{margin-top:10px;font-size:12px}.odo span{min-width:14px;height:20px;font-size:12px}}
 .empty{max-width:760px;border:1.5px dashed var(--line);padding:36px;font-size:19px}
 .empty b{font-family:"Bodoni Moda",serif;font-weight:900}
 dialog{border:1.5px solid var(--line);border-radius:0;padding:0;width:min(720px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
@@ -154,6 +160,7 @@ footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
     <div>
       <p class="lede">Memórias, causos do dia a dia e conclusões precipitadas sobre a vida. Tudo passado pelo filtro da cabeça do Roberto, <i>que nem sempre está calibrado.</i></p>
       <p class="stamp" id="joke" style="margin:0">Cada recarga, uma foto. Cada foto, um clássico. Cada clássico, uma desculpa para não escrever.</p>
+      <p class="visitas" id="visitas" hidden><span class="odo" id="odo"></span><span>visitas ao blog</span></p>
     </div>
     <figure class="photo" id="photo">
       <div class="baroque laca"><div class="frame" id="frame"><img id="pic" alt=""></div><i class="orn tl"></i><i class="orn tr"></i><i class="orn bl"></i><i class="orn br"></i><i class="shell"></i><i class="shell b"></i></div>
@@ -294,6 +301,14 @@ function contar(docs){
     for(const [k,x] of Object.entries(v)){if(typeof x!=="number"||x<0||x>5)continue;(soma[k]=soma[k]||{t:0,n:0});soma[k].t+=x;soma[k].n++}}
   notas={};for(const [k,o] of Object.entries(soma))notas[k]={media:o.t/o.n,n:o.n};
 }
+function mostrarVisitas(total){
+  const box=$("visitas"),odo=$("odo");
+  if(!(total>0)){box.hidden=true;return}
+  odo.textContent="";
+  for(const ch of Math.round(total).toLocaleString("pt-BR")){const s=document.createElement("span");if(!/\d/.test(ch))s.className="sep";s.textContent=ch;odo.append(s)}
+  odo.setAttribute("aria-label",Math.round(total).toLocaleString("pt-BR"));
+  box.hidden=false;
+}
 function render(){
   if(!loaded)return;
   const nq=norm(query.trim());
@@ -431,6 +446,16 @@ showPic();
   try{myId=await user?.id?.()}catch(e){myId=null}
   notasCol=db.collection("notas");
   canVote=!!myId&&((await user?.can?.("data.write"))??true)!==false;
+  // visitas: cada pessoa soma no próprio documento; uma visita a cada 30 min por navegador
+  const acc=db.collection("acessos");
+  acc.onSnapshot(s=>{let t=0;for(const d of s.docs){const n=(d.data()||{}).n;if(typeof n==="number"&&n>0)t+=n}mostrarVisitas(t)},()=>{});
+  if(myId){
+    let ultima=0;try{ultima=+localStorage.getItem("ultimaVisita")||0}catch(e){}
+    if(Date.now()-ultima>30*60*1000){
+      try{localStorage.setItem("ultimaVisita",String(Date.now()))}catch(e){}
+      (async()=>{try{const r=acc.doc(myId);const g=await r.get();const n=g.exists&&typeof (g.data()||{}).n==="number"?g.data().n:0;await r.set({n:n+1})}catch(e){}})();
+    }
+  }
   notasCol.onSnapshot(s=>{contar(s.docs);if(loaded)render()},()=>{canVote=false;if(loaded)render()});
   col.onSnapshot(s=>{clearTimeout(timer);loaded=true;posts=s.docs.map(d=>({id:d.id,...d.data()}));render()},
     ()=>{clearTimeout(timer);postsEl.innerHTML='<div class="empty"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'});
