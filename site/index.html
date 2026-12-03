@@ -135,6 +135,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .ouvir{display:inline-flex;align-items:center;gap:6px;border:0!important;border-bottom:1px solid var(--soft)!important;background:none!important;color:var(--soft)!important;padding:4px 0!important;min-height:32px;font:500 12px/1 Manrope,sans-serif;opacity:.8}
 .ouvir:hover,.ouvir[aria-pressed=true]{opacity:1;color:var(--ink)!important;border-bottom-color:var(--ink)!important}
 .ouvir svg{width:14px;height:14px}
+.ouvirGrupo{display:inline-flex;align-items:center;gap:8px}
+select.voz{width:auto;max-width:150px;padding:3px 6px;min-height:28px;font:500 12px/1.2 Manrope,sans-serif;color:var(--soft);background:transparent;border:1px solid var(--soft);opacity:.8}
+select.voz:hover,select.voz:focus{opacity:1;color:var(--ink)}
 .visitas{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 13px/1 Manrope,sans-serif;color:#bdbdbd}
 .visitas[hidden]{display:none}
 .odo{display:inline-flex;gap:2px}
@@ -355,7 +358,19 @@ function mostrarVisitas(total){
 // ouvir a crônica: voz do próprio aparelho (Web Speech), um parágrafo por vez
 let lendo=null;
 const SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
-function vozPt(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+// vozes em português, as do Brasil e as de melhor qualidade primeiro; a escolhida fica salva no navegador
+const BOAS=/natural|neural|online|premium|enhanced|google|luciana|francisca|thalita|antonio|felipe/i;
+function vozesPt(){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
+  return vs.filter(v=>/^pt/i.test(v.lang)).sort((a,b)=>{const br=v=>/^pt[-_]BR/i.test(v.lang)?0:1,q=v=>BOAS.test(v.name)?0:1;return br(a)-br(b)||q(a)-q(b)||a.name.localeCompare(b.name)})}
+function vozPt(){const vs=vozesPt();let nome="";try{nome=localStorage.getItem("vozLeitura")||""}catch(e){}return vs.find(v=>v.name===nome)||vs[0]||null}
+function seletorVoz(){
+  const vs=vozesPt();if(vs.length<2)return null;
+  const sel=document.createElement("select");sel.className="voz";sel.setAttribute("aria-label","Voz da leitura");
+  const atual=vozPt();
+  for(const v of vs){const o=document.createElement("option");o.value=v.name;o.textContent=v.name.replace(/^(Microsoft|Google)\s+/,"").replace(/\s*\(.*?\)\s*/g," ").replace(/\s+-\s+.*$/,"").trim()+(/^pt[-_]PT/i.test(v.lang)?" (Portugal)":"");if(atual&&v.name===atual.name)o.selected=true;sel.append(o)}
+  sel.onchange=()=>{try{localStorage.setItem("vozLeitura",sel.value)}catch(e){}if(lendo){pararLeitura()}};
+  return sel;
+}
 function pararLeitura(){try{speechSynthesis.cancel()}catch(e){}const id=lendo;lendo=null;document.querySelectorAll('.ouvir[aria-pressed="true"]').forEach(b=>marcarOuvir(b,false))}
 function marcarOuvir(b,on){b.setAttribute("aria-pressed",String(on));b.innerHTML=SOM;const t=document.createElement("span");t.textContent=on?"Parar":"Ouvir";b.append(t)}
 function botaoOuvir(p){
@@ -372,9 +387,11 @@ function botaoOuvir(p){
       u.onerror=()=>{if(lendo===p.id){lendo=null;marcarOuvir(b,false)}};
       speechSynthesis.speak(u)});
   };
-  return b;
+  const sel=seletorVoz();if(!sel)return b;
+  const g=document.createElement("span");g.className="ouvirGrupo";g.append(b,sel);return g;
 }
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+// as vozes chegam depois do carregamento em alguns navegadores: redesenha quando chegarem
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(!lendo&&posts.length)render()}}catch(e){}
 window.addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
 function render(){
   if(!loaded)return;
