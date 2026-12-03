@@ -53,6 +53,7 @@ mark{background:#f6e9a8;color:#0a0a0a;padding:0 .12em}
 figcaption{width:0;min-width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;font:italic 400 15px/1.4 "Newsreader",serif;color:#bdbdbd;opacity:0;transition:opacity 1.2s ease .9s}
 .baroque:has(.frame.on)+figcaption{opacity:1}
 figcaption b{font-style:normal;font-weight:600;color:#fafafa}
+.cover .rolar{display:block;margin-top:14px}
 .cover .again{border:0;border-bottom:1px solid #6a6a6a;color:#bdbdbd;padding:6px 0;min-height:32px;font:500 13px Manrope,sans-serif;background:none}
 .cover .again:hover{color:#fff;border-bottom-color:#fff;background:none}
 @media(prefers-reduced-motion:reduce){.frame img,figcaption{transition:opacity .4s}.frame img{transform:none}}
@@ -155,12 +156,13 @@ footer{background:#0a0a0a;color:#bdbdbd;font:italic 400 16px "Newsreader",serif}
   </div>
 </nav>
 
-<header class="band cover">
+<header class="band cover" id="capa">
   <div class="wrap">
     <div>
       <p class="lede">Memórias, histórias do dia a dia e conclusões precipitadas sobre a vida. Tudo passado pelo filtro da cabeça do Roberto, <i>que nem sempre está calibrado.</i></p>
       <p class="stamp" id="joke" style="margin:0">Cada recarga, uma foto. Cada foto, um clássico. Cada clássico, uma desculpa para não escrever.</p>
       <p class="visitas" id="visitas" hidden><span class="odo" id="odo"></span><span>visitas ao blog</span></p>
+      <button type="button" class="again rolar" id="rolar" aria-pressed="false">↕ Rolar a página inteira</button>
     </div>
     <figure class="photo" id="photo">
       <div class="baroque laca"><div class="frame" id="frame"><img id="pic" alt=""></div><i class="orn tl"></i><i class="orn tr"></i><i class="orn bl"></i><i class="orn br"></i><i class="shell"></i><i class="shell b"></i></div>
@@ -239,6 +241,16 @@ Começo do texto: ${String(body||"").slice(0,500)}`;
   }catch(e){}
   delete drawing[id];render();
 }
+// botão da capa: a capa passa a rolar junto com as crônicas (título e busca continuam fixos)
+function rolarTudo(on){
+  const capa=$("capa"),sc=$("scroller"),b=$("rolar");
+  if(on&&capa.parentNode!==sc)sc.prepend(capa);
+  if(!on&&capa.parentNode===sc)sc.parentNode.insertBefore(capa,sc);
+  b.textContent=on?"⤒ Fixar a capa no topo":"↕ Rolar a página inteira";b.setAttribute("aria-pressed",String(on));
+  try{localStorage.setItem("rolarTudo",on?"1":"")}catch(e){}
+}
+$("rolar").onclick=()=>{const on=$("capa").parentNode!==$("scroller");rolarTudo(on);if(!on)$("scroller").scrollTop=0};
+try{if(localStorage.getItem("rolarTudo")==="1")rolarTudo(true)}catch(e){}
 function toTop(){
   const sc=document.getElementById("scroller");const el=sc&&sc.scrollHeight>sc.clientHeight?sc:document.scrollingElement;
   const from=el.scrollTop,t0=performance.now(),dur=Math.min(450,180+from/12);
