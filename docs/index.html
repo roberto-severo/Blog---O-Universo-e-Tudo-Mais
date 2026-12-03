@@ -263,6 +263,8 @@ function hl(el,text,nq){
 }
 const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
 let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
+// site público: votoPublico grava a nota fora do Claude; extraNotas[id]={t,n} soma votos vindos de lá
+let votoPublico=null,extraNotas={},buscarExtra=null;
 let sampler=null,drawing={},query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
 const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
 const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
@@ -275,10 +277,12 @@ function renderTags(){
 
 function escala(p){
   const box=document.createElement("div");box.className="nota";
-  const ag=notas[p.id]||p.nota||{media:null,n:0};
+  const base=notas[p.id]||p.nota||{media:0,n:0},ex=extraNotas[p.id]||{t:0,n:0};
+  const nT=(base.n||0)+ex.n,ag=nT?{media:((base.media||0)*(base.n||0)+ex.t)/nT,n:nT}:{media:null,n:0};
+  if(buscarExtra)buscarExtra(p.id);
   const meu=mine[p.id];const temMeu=typeof meu==="number";
   const lbl=document.createElement("span");lbl.className="lbl";
-  lbl.textContent=canVote?(temMeu?"Sua nota (toque de novo para tirar)":"Que nota esta crônica merece?"):"Nota dos leitores";
+  lbl.textContent=!canVote?"Nota dos leitores":votoPublico?(temMeu?"Sua nota. Obrigado! Ela entra na média em algumas horas":"Que nota esta crônica merece?"):(temMeu?"Sua nota (toque de novo para tirar)":"Que nota esta crônica merece?");
   const row=document.createElement("div");row.className="escala"+(canVote?"":" ro");
   row.setAttribute("role","group");row.setAttribute("aria-label","Nota de 0 a 5");
   const ref=temMeu?meu:(ag.n?Math.round(ag.media):-1);
@@ -287,7 +291,7 @@ function escala(p){
     const bar=document.createElement("i");bar.className="b";if(n>0)bar.style.height=(8+n*6)+"px";
     const num=document.createElement("span");num.textContent=n;b.append(bar,num);
     if(n>0&&n<=ref||n===0&&ref===0)b.classList.add(temMeu?"mine":"on");
-    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.disabled=!!voting[p.id];b.onclick=()=>votar(p.id,n)}
+    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.disabled=!!voting[p.id]||(!!votoPublico&&temMeu);b.onclick=()=>votar(p.id,n)}
     else{b.disabled=true;b.setAttribute("aria-hidden","true")}
     row.append(b);
   }
@@ -296,6 +300,7 @@ function escala(p){
   box.append(lbl,row,info);return box;
 }
 async function votar(pid,n){
+  if(votoPublico){if(typeof mine[pid]!=="number"){mine={...mine,[pid]:n};votoPublico(pid,n);render()}return}
   if(!notasCol||!myId||voting[pid])return;
   const novo={...mine};if(novo[pid]===n)delete novo[pid];else novo[pid]=n;
   voting[pid]=true;const antes=mine;mine=novo;render();
@@ -447,13 +452,34 @@ showPic();
   canWrite=false;sampler=null;
   const GC="ouniverso";
   if(/^[a-z0-9-]+$/.test(GC)){
+    const GCURL="https://"+GC+".goatcounter.com";
     const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
-    sc.dataset.goatcounter="https://"+GC+".goatcounter.com/count";document.head.append(sc);
-    // o GoatCounter processa as visitas em lotes e guarda o total em cache por até 4 horas: tenta ler algumas vezes
+    sc.dataset.goatcounter=GCURL+"/count";document.head.append(sc);
+    const ler=path=>fetch(GCURL+"/counter/"+encodeURIComponent(path)+".json").then(r=>r.ok?r.json():null)
+      .then(j=>parseInt(String(j&&j.count||"0").replace(/\D/g,""),10)||0).catch(()=>0);
+    // visitas = acessos à página inicial (as notas são gravadas em outros caminhos e não entram aqui).
+    // O GoatCounter processa em lotes e guarda o total em cache por até 4 horas: tenta ler algumas vezes.
     let vistos=0;
-    const lerTotal=()=>fetch("https://"+GC+".goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null)
-      .then(j=>{const n=parseInt(String(j&&j.count||"").replace(/\D/g,""),10);if(n>vistos){vistos=n;mostrarVisitas(n)}}).catch(()=>{});
-    [0,4000,15000,40000].forEach(ms=>setTimeout(lerTotal,ms));
+    const lerVisitas=()=>ler(location.pathname).then(n=>{if(n>vistos){vistos=n;mostrarVisitas(n)}});
+    [0,4000,15000,40000].forEach(ms=>setTimeout(lerVisitas,ms));
+    // notas anônimas: cada nota vira um acesso a /nota/<crônica>/<0-5>; um voto por crônica neste navegador
+    try{mine=JSON.parse(localStorage.getItem("notasPublicas")||"{}")||{}}catch(e){mine={}}
+    const base=location.pathname.replace(/\/[^\/]*$/,"/");
+    const caminho=(pid,n)=>base+"nota/"+pid+"/"+n;
+    canVote=true;
+    votoPublico=(pid,n)=>{
+      try{localStorage.setItem("notasPublicas",JSON.stringify(mine))}catch(e){}
+      const enviar=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:caminho(pid,n),title:"Nota "+n,no_session:true});
+      if(window.goatcounter&&window.goatcounter.count)enviar();else sc.addEventListener("load",enviar);
+    };
+    const pedidos={};
+    buscarExtra=pid=>{
+      if(pedidos[pid])return;pedidos[pid]=1;
+      Promise.all([0,1,2,3,4,5].map(n=>ler(caminho(pid,n)))).then(c=>{
+        const n=c.reduce((x,y)=>x+y,0);if(!n)return;
+        extraNotas[pid]={t:c.reduce((x,y,i)=>x+y*i,0),n};render();
+      });
+    };
   }
   try{
     const r=await fetch("posts.json",{cache:"no-cache"});

@@ -255,6 +255,8 @@ function hl(el,text,nq){
 }
 const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
 let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
+// site público: votoPublico grava a nota fora do Claude; extraNotas[id]={t,n} soma votos vindos de lá
+let votoPublico=null,extraNotas={},buscarExtra=null;
 let sampler=null,drawing={},query="",posts=[],filter="Todos",col=null,canWrite=false,editing=null,loaded=false;
 const fmt=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
 const mins=t=>Math.max(1,Math.round(String(t||"").split(/\s+/).length/200));
@@ -267,10 +269,12 @@ function renderTags(){
 
 function escala(p){
   const box=document.createElement("div");box.className="nota";
-  const ag=notas[p.id]||p.nota||{media:null,n:0};
+  const base=notas[p.id]||p.nota||{media:0,n:0},ex=extraNotas[p.id]||{t:0,n:0};
+  const nT=(base.n||0)+ex.n,ag=nT?{media:((base.media||0)*(base.n||0)+ex.t)/nT,n:nT}:{media:null,n:0};
+  if(buscarExtra)buscarExtra(p.id);
   const meu=mine[p.id];const temMeu=typeof meu==="number";
   const lbl=document.createElement("span");lbl.className="lbl";
-  lbl.textContent=canVote?(temMeu?"Sua nota (toque de novo para tirar)":"Que nota esta crônica merece?"):"Nota dos leitores";
+  lbl.textContent=!canVote?"Nota dos leitores":votoPublico?(temMeu?"Sua nota. Obrigado! Ela entra na média em algumas horas":"Que nota esta crônica merece?"):(temMeu?"Sua nota (toque de novo para tirar)":"Que nota esta crônica merece?");
   const row=document.createElement("div");row.className="escala"+(canVote?"":" ro");
   row.setAttribute("role","group");row.setAttribute("aria-label","Nota de 0 a 5");
   const ref=temMeu?meu:(ag.n?Math.round(ag.media):-1);
@@ -279,7 +283,7 @@ function escala(p){
     const bar=document.createElement("i");bar.className="b";if(n>0)bar.style.height=(8+n*6)+"px";
     const num=document.createElement("span");num.textContent=n;b.append(bar,num);
     if(n>0&&n<=ref||n===0&&ref===0)b.classList.add(temMeu?"mine":"on");
-    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.disabled=!!voting[p.id];b.onclick=()=>votar(p.id,n)}
+    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.disabled=!!voting[p.id]||(!!votoPublico&&temMeu);b.onclick=()=>votar(p.id,n)}
     else{b.disabled=true;b.setAttribute("aria-hidden","true")}
     row.append(b);
   }
@@ -288,6 +292,7 @@ function escala(p){
   box.append(lbl,row,info);return box;
 }
 async function votar(pid,n){
+  if(votoPublico){if(typeof mine[pid]!=="number"){mine={...mine,[pid]:n};votoPublico(pid,n);render()}return}
   if(!notasCol||!myId||voting[pid])return;
   const novo={...mine};if(novo[pid]===n)delete novo[pid];else novo[pid]=n;
   voting[pid]=true;const antes=mine;mine=novo;render();

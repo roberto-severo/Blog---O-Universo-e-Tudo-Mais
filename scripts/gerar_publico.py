@@ -18,13 +18,34 @@ GOATCOUNTER = "ouniverso"
 publico = '''  canWrite=false;sampler=null;
   const GC="__GC__";
   if(/^[a-z0-9-]+$/.test(GC)){
+    const GCURL="https://"+GC+".goatcounter.com";
     const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
-    sc.dataset.goatcounter="https://"+GC+".goatcounter.com/count";document.head.append(sc);
-    // o GoatCounter processa as visitas em lotes e guarda o total em cache por até 4 horas: tenta ler algumas vezes
+    sc.dataset.goatcounter=GCURL+"/count";document.head.append(sc);
+    const ler=path=>fetch(GCURL+"/counter/"+encodeURIComponent(path)+".json").then(r=>r.ok?r.json():null)
+      .then(j=>parseInt(String(j&&j.count||"0").replace(/\\D/g,""),10)||0).catch(()=>0);
+    // visitas = acessos à página inicial (as notas são gravadas em outros caminhos e não entram aqui).
+    // O GoatCounter processa em lotes e guarda o total em cache por até 4 horas: tenta ler algumas vezes.
     let vistos=0;
-    const lerTotal=()=>fetch("https://"+GC+".goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null)
-      .then(j=>{const n=parseInt(String(j&&j.count||"").replace(/\\D/g,""),10);if(n>vistos){vistos=n;mostrarVisitas(n)}}).catch(()=>{});
-    [0,4000,15000,40000].forEach(ms=>setTimeout(lerTotal,ms));
+    const lerVisitas=()=>ler(location.pathname).then(n=>{if(n>vistos){vistos=n;mostrarVisitas(n)}});
+    [0,4000,15000,40000].forEach(ms=>setTimeout(lerVisitas,ms));
+    // notas anônimas: cada nota vira um acesso a /nota/<crônica>/<0-5>; um voto por crônica neste navegador
+    try{mine=JSON.parse(localStorage.getItem("notasPublicas")||"{}")||{}}catch(e){mine={}}
+    const base=location.pathname.replace(/\\/[^\\/]*$/,"/");
+    const caminho=(pid,n)=>base+"nota/"+pid+"/"+n;
+    canVote=true;
+    votoPublico=(pid,n)=>{
+      try{localStorage.setItem("notasPublicas",JSON.stringify(mine))}catch(e){}
+      const enviar=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:caminho(pid,n),title:"Nota "+n,no_session:true});
+      if(window.goatcounter&&window.goatcounter.count)enviar();else sc.addEventListener("load",enviar);
+    };
+    const pedidos={};
+    buscarExtra=pid=>{
+      if(pedidos[pid])return;pedidos[pid]=1;
+      Promise.all([0,1,2,3,4,5].map(n=>ler(caminho(pid,n)))).then(c=>{
+        const n=c.reduce((x,y)=>x+y,0);if(!n)return;
+        extraNotas[pid]={t:c.reduce((x,y,i)=>x+y*i,0),n};render();
+      });
+    };
   }
   try{
     const r=await fetch("posts.json",{cache:"no-cache"});
