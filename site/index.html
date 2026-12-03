@@ -116,18 +116,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .totop.go .hand{transform:translateY(-40px) scale(1.1);transition:transform .35s cubic-bezier(.5,-0.4,.7,1)}
 @media(prefers-reduced-motion:reduce){.totop .hand,.totop.go .hand{transition:none;transform:none}}
 .tools button{font-size:14px;min-height:40px;padding:8px 14px;border-width:1px}
-.fim{display:flex;align-items:flex-end;justify-content:flex-end;gap:16px 32px;flex-wrap:wrap;margin-top:22px}
-.fim .totop{margin:0}
-.nota{display:grid;gap:6px;font:500 13px/1.2 Manrope,sans-serif;color:var(--soft)}
-.nota .lbl{font:italic 400 15px/1.2 "Newsreader",serif;color:var(--soft)}
-.escala{display:flex;align-items:flex-end;gap:5px}
-.escala button{border:0!important;background:none!important;padding:0 2px!important;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:var(--soft)!important;font:700 11px/1 Manrope,sans-serif}
-.escala .b{display:block;width:16px;border:1.5px solid var(--ink);background:transparent;transition:background .2s,transform .2s}
-.escala button[data-n="0"] .b{height:6px;border-radius:50%;width:10px}
-.escala button.on .b{background:var(--ink)}
+.fim{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:22px}
+.fim .totop{margin:0 0 0 auto}
+.nota{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:500 12px/1.2 Manrope,sans-serif;color:var(--soft);opacity:.8;transition:opacity .2s}
+.nota:hover,.nota:focus-within{opacity:1}
+.nota .lbl{font:italic 400 14px/1.2 "Newsreader",serif;color:var(--soft)}
+.escala{display:flex;align-items:flex-end;gap:2px}
+.escala button{border:0!important;background:none!important;padding:0 2px!important;min-height:32px;min-width:16px;display:flex;align-items:flex-end;justify-content:center;color:var(--soft)!important}
+.escala button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.escala .b{display:block;width:7px;border:1px solid var(--soft);background:transparent;transition:background .2s,border-color .2s}
+.escala button[data-n="0"] .b{height:5px;width:5px;border-radius:50%}
+.escala button.on .b{background:var(--soft)}
 .escala button.mine .b{background:var(--c,var(--ink));border-color:var(--ink)}
-.escala button.mine,.escala button.on{color:var(--ink)!important}
-.escala:not(.ro) button:hover .b{transform:translateY(-3px)}
+.escala:not(.ro) button:hover .b{border-color:var(--ink)}
 .escala.ro button{cursor:default}
 .nota .info{font-variant-numeric:tabular-nums}
 .visitas{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 13px/1 Manrope,sans-serif;color:#bdbdbd}
@@ -284,8 +285,8 @@ function hl(el,text,nq){
 const postsEl=$("posts"),tagsEl=$("tags"),countEl=$("count"),dlg=$("dlg");
 let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
 // site público: votoPublico grava a nota fora do Claude; extraNotas[id]={t,n} soma votos vindos de lá
-// notas de 0 a 5: desligadas a pedido do Roberto (2026-12-03); troque para true para religar. Os votos guardados continuam no banco.
-const NOTAS_ATIVAS=false;
+// notas de 0 a 5 (false esconde a escala nos dois sites; os votos guardados continuam no banco)
+const NOTAS_ATIVAS=true;
 let votoPublico=null,extraNotas={},buscarExtra=null;
 let assets=null,fotoNova=null,fotoRemover=false,fotoPrevUrl=null;
 const fotoSrc=p=>p.fotoArq?p.fotoArq:(/^[0-9a-f]{32}$/.test(String(p.foto||""))?"/_blob/"+p.foto:null);
@@ -306,21 +307,21 @@ function escala(p){
   if(buscarExtra)buscarExtra(p.id);
   const meu=mine[p.id];const temMeu=typeof meu==="number";
   const lbl=document.createElement("span");lbl.className="lbl";
-  lbl.textContent=!canVote?"Nota dos leitores":votoPublico?(temMeu?"Sua nota. Obrigado! Ela entra na média em algumas horas":"Que nota esta crônica merece?"):(temMeu?"Sua nota (toque de novo para tirar)":"Que nota esta crônica merece?");
+  lbl.textContent=!canVote?"Nota":temMeu?"Sua nota":"Dê uma nota";
   const row=document.createElement("div");row.className="escala"+(canVote?"":" ro");
   row.setAttribute("role","group");row.setAttribute("aria-label","Nota de 0 a 5");
   const ref=temMeu?meu:(ag.n?Math.round(ag.media):-1);
   for(let n=0;n<=5;n++){
     const b=document.createElement("button");b.type="button";b.dataset.n=n;
-    const bar=document.createElement("i");bar.className="b";if(n>0)bar.style.height=(8+n*6)+"px";
+    const bar=document.createElement("i");bar.className="b";if(n>0)bar.style.height=(4+n*3)+"px";
     const num=document.createElement("span");num.textContent=n;b.append(bar,num);
     if(n>0&&n<=ref||n===0&&ref===0)b.classList.add(temMeu?"mine":"on");
-    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.disabled=!!voting[p.id]||(!!votoPublico&&temMeu);b.onclick=()=>votar(p.id,n)}
+    if(canVote){b.setAttribute("aria-pressed",String(temMeu&&meu===n));b.setAttribute("aria-label","Dar nota "+n);b.title=(votoPublico&&temMeu)?"Obrigado! Sua nota entra na média em algumas horas":temMeu&&meu===n&&!votoPublico?"Tocar de novo tira a nota":"Nota "+n;b.disabled=!!voting[p.id]||(!!votoPublico&&temMeu);b.onclick=()=>votar(p.id,n)}
     else{b.disabled=true;b.setAttribute("aria-hidden","true")}
     row.append(b);
   }
   const info=document.createElement("span");info.className="info";
-  if(votoPublico&&temMeu&&!ag.n)info.textContent="sua nota: "+meu+" · a média aparece em algumas horas";else
+  if(votoPublico&&temMeu&&!ag.n)info.textContent="sua nota "+meu+" · média em algumas horas";else
   info.textContent=ag.n?("média "+ag.media.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" · "+ag.n+(ag.n===1?" nota":" notas")):"ainda sem notas";
   box.append(lbl,row,info);return box;
 }
