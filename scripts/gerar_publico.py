@@ -20,9 +20,9 @@ publico = '''  canWrite=false;sampler=null;
   if(/^[a-z0-9-]+$/.test(GC)){
     const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
     sc.dataset.goatcounter="https://"+GC+".goatcounter.com/count";document.head.append(sc);
-    // o GoatCounter processa as visitas em lotes de alguns segundos: tenta ler o total algumas vezes
+    // o GoatCounter processa as visitas em lotes e guarda o total em cache por até 4 horas: tenta ler algumas vezes
     let vistos=0;
-    const lerTotal=()=>fetch("https://"+GC+".goatcounter.com/counter/TOTAL.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
+    const lerTotal=()=>fetch("https://"+GC+".goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null)
       .then(j=>{const n=parseInt(String(j&&j.count||"").replace(/\\D/g,""),10);if(n>vistos){vistos=n;mostrarVisitas(n)}}).catch(()=>{});
     [0,4000,15000,40000].forEach(ms=>setTimeout(lerTotal,ms));
   }
