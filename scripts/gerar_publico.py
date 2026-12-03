@@ -13,7 +13,7 @@ inicio = "  const db=await window.claude?.use?.(\"db\");"
 fim = "    ()=>{clearTimeout(timer);postsEl.innerHTML='<div class=\"empty\"><b>Deu ruim.</b> Não consegui abrir as crônicas agora.</div>'});"
 a, b = src.index(inicio), src.index(fim) + len(fim)
 # nome do site no GoatCounter (contador de visitas do site público); vazio = contador escondido
-GOATCOUNTER = ""
+GOATCOUNTER = "ouniverso"
 
 publico = '''  canWrite=false;sampler=null;
   const GC="__GC__";

@@ -445,7 +445,7 @@ showPic();
 (async()=>{
   const timer=setTimeout(()=>{if(!loaded){postsEl.innerHTML='<div class="empty"><b>O almanaque demorou.</b> Recarregue a página daqui a pouco.</div>'}},10000);
   canWrite=false;sampler=null;
-  const GC="";
+  const GC="ouniverso";
   if(/^[a-z0-9-]+$/.test(GC)){
     const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
     sc.dataset.goatcounter="https://"+GC+".goatcounter.com/count";document.head.append(sc);
