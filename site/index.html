@@ -57,6 +57,11 @@ figcaption b{font-style:normal;font-weight:600;color:#fafafa}
 .post .foto{float:left;width:min(32%,240px);margin:6px 24px 14px 0;padding:6px;background:var(--card);border:1px solid var(--line);box-shadow:4px 4px 0 var(--ink)}
 .post .foto img{display:block;width:100%;height:auto}
 .post .fim{clear:both}
+.verResto{clear:both;display:flex;width:fit-content;align-items:center;gap:6px;margin:4px 0 0;border:0!important;border-bottom:1.5px solid var(--ink)!important;background:none!important;color:var(--ink)!important;padding:6px 0!important;min-height:36px;font:italic 400 16px/1.2 "Newsreader",serif}
+.verResto::after{content:"↓";font-style:normal}
+.verResto[aria-expanded=true]::after{content:"↑"}
+.verResto:hover{opacity:.7}
+.resto[hidden]{display:none}
 .post .foto figcaption{width:auto;min-width:0;display:block;opacity:1;margin-top:6px;font:italic 400 13px/1.35 "Newsreader",serif;color:var(--soft)}
 @media(max-width:600px){.post .foto{width:40%;margin-right:14px}}
 .fotoCampo{display:grid;gap:8px;font:700 14px Manrope,sans-serif}
@@ -294,6 +299,7 @@ let notas={},mine={},myId=null,notasCol=null,canVote=false,voting={};
 // site público: votoPublico grava a nota fora do Claude; extraNotas[id]={t,n} soma votos vindos de lá
 // notas de 0 a 5 (false esconde a escala nos dois sites; os votos guardados continuam no banco)
 const NOTAS_ATIVAS=true;
+const abertos=new Set();
 let votoPublico=null,extraNotas={},buscarExtra=null;
 let assets=null,fotoNova=null,fotoRemover=false,fotoPrevUrl=null;
 const fotoSrc=p=>p.fotoArq?p.fotoArq:(/^[0-9a-f]{32}$/.test(String(p.foto||""))?"/_blob/"+p.foto:null);
@@ -416,9 +422,19 @@ function render(){
     const h=document.createElement("h2"),hs=document.createElement("span");hs.className="hi";hl(hs,p.title||"Sem título",nq);h.append(hs);
     a.append(m,h);
     let npar=0;const fs=fotoSrc(p);
-    String(p.body||"").split(/\n\s*\n/).forEach(par=>{if(!par.trim())return;const q=document.createElement("p");q.textContent=par.trim();a.append(q);
+    // na lista, só os dois primeiros parágrafos; "Ver o resto" abre o texto todo (a busca também abre)
+    const pars=String(p.body||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+    const longo=pars.length>2,aberto=!longo||abertos.has(p.id)||(nq&&norm(pars.slice(2).join(" ")).includes(nq));
+    const resto=document.createElement("div");resto.className="resto";resto.id="resto-"+p.id;if(!aberto)resto.hidden=true;
+    pars.forEach(par=>{const q=document.createElement("p");q.textContent=par;(npar>=2?resto:a).append(q);
       if(++npar===1&&fs){const fg=document.createElement("figure");fg.className="foto";const im=document.createElement("img");im.src=fs;im.alt="Imagem da crônica "+(p.title||"");im.loading="lazy";im.onerror=()=>fg.remove();fg.append(im);
         if(p.legenda){const fc=document.createElement("figcaption");fc.textContent=p.legenda;fg.append(fc)}a.append(fg)}});
+    if(longo){a.append(resto);
+      const vr=document.createElement("button");vr.type="button";vr.className="verResto";vr.setAttribute("aria-expanded",String(aberto));vr.setAttribute("aria-controls",resto.id);
+      vr.textContent=aberto?"Recolher":"Ver o resto";
+      vr.onclick=()=>{if(abertos.has(p.id)||aberto&&!resto.hidden){abertos.delete(p.id);resto.hidden=true;vr.textContent="Ver o resto";vr.setAttribute("aria-expanded","false");a.scrollIntoView({block:"start",behavior:"smooth"})}
+        else{abertos.add(p.id);resto.hidden=false;vr.textContent="Recolher";vr.setAttribute("aria-expanded","true")}};
+      a.append(vr)}
     if(p.sample){const s=document.createElement("span");s.className="sample";s.textContent="Exemplo, pode apagar";m.append(s)}
     const up=document.createElement("button");up.type="button";up.className="totop";up.setAttribute("aria-label","Voltar ao topo");
     up.innerHTML=HAND;const ul=document.createElement("span");ul.textContent="Voltar ao topo";up.append(ul);
