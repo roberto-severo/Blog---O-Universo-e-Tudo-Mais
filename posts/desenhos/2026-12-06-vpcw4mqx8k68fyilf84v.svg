@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="57" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="53" fill="#f4c9b4"/>
+<g stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- piso -->
+<path d="M12 98 Q60 90 108 98" fill="none"/>
+<path d="M20 102 L30 100 M40 103 L52 100 M68 101 L80 103 M90 100 L98 102" stroke-width="1"/>
+<!-- livro/pasta de precedentes -->
+<rect x="14" y="70" width="30" height="22" rx="2" fill="#fbfaf6"/>
+<path d="M14 76 H44 M14 82 H44 M14 88 H44" stroke-width="1" fill="none"/>
+<!-- robô -->
+<rect x="52" y="30" width="38" height="32" rx="6" fill="#fbfaf6"/>
+<path d="M71 30 V22" fill="none"/>
+<circle cx="71" cy="20" r="3" fill="#111"/>
+<!-- olhos espirais -->
+<circle cx="62" cy="43" r="6" fill="#fff"/>
+<circle cx="80" cy="43" r="6" fill="#fff"/>
+<path d="M62 43 m-3 0 a3 3 0 1 1 3 3 M80 43 m-3 0 a3 3 0 1 1 3 3" stroke-width="1.2" fill="none"/>
+<!-- sorriso confiante -->
+<path d="M61 55 Q71 62 81 55" fill="none"/>
+<path d="M65 56.5 V59 M71 58 V60.5 M77 56.5 V59" stroke-width="1"/>
+<!-- corpo -->
+<rect x="56" y="62" width="30" height="22" rx="4" fill="#111"/>
+<path d="M62 70 H80 M62 75 H80" stroke="#fbfaf6" stroke-width="1"/>
+<!-- braço apontando -->
+<path d="M56 68 L44 62" fill="none" stroke-width="2"/>
+<!-- balão de papéis voando -->
+<path d="M92 66 L106 60 L110 72 L96 76 Z" fill="#fbfaf6"/>
+<path d="M97 69 L105 66 M98 73 L107 70" stroke-width="1" fill="none"/>
+<path d="M88 78 L100 82 L97 92 L86 88 Z" fill="#fbfaf6" stroke-width="1.2"/>
+<!-- advogado -->
+<circle cx="29" cy="46" r="8" fill="#fbfaf6"/>
+<path d="M21 44 Q29 34 37 44 Z" fill="#111"/>
+<path d="M25 47 h1 M32 47 h1" stroke-width="2"/>
+<path d="M26 52 Q29 50 32 52" fill="none" stroke-width="1.2"/>
+<path d="M20 70 L20 62 Q29 56 38 62 L38 70" fill="#111"/>
+<path d="M29 56 L26 62 L29 68 L32 62 Z" fill="#fbfaf6" stroke-width="1"/>
+<!-- gota de suor -->
+<path d="M40 40 Q42 44 40 46 Q38 44 40 40 Z" fill="#fff" stroke-width="1"/>
+<!-- carrinho de serviço ao fundo -->
+<path d="M80 96 h-1" stroke-width="1"/>
+</g>
+</svg>
