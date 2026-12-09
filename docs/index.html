@@ -576,6 +576,9 @@ showPic();
   const GC="ouniverso";
   if(/^[a-z0-9-]+$/.test(GC)){
     const GCURL="https://"+GC+".goatcounter.com";
+    // caminho fixo no GoatCounter, o mesmo no github.io e em universo.rsevero.com, para somar visitas e notas
+    const PREF="/Blog---O-Universo-e-Tudo-Mais";
+    window.goatcounter=Object.assign(window.goatcounter||{},{path:()=>PREF});
     const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
     sc.dataset.goatcounter=GCURL+"/count";document.head.append(sc);
     const ler=path=>fetch(GCURL+"/counter/"+encodeURIComponent(path)+".json").then(r=>r.ok?r.json():null)
@@ -584,13 +587,13 @@ showPic();
     // O GoatCounter processa em lotes e guarda o total em cache por até 4 horas: tenta ler algumas vezes.
     let vistos=0;
     // o GoatCounter grava a página inicial sem a barra final; lê as duas formas e fica com a maior
-    const pInicio=location.pathname.length>1?location.pathname.replace(/\/+$/,""):location.pathname;
-    const lerVisitas=()=>Promise.all([ler(pInicio),pInicio!==location.pathname?ler(location.pathname):0])
+    const pInicio=PREF;
+    const lerVisitas=()=>Promise.all([ler(pInicio),ler(pInicio+"/")])
       .then(c=>{const n=Math.max(c[0],c[1]);if(n>vistos){vistos=n;mostrarVisitas(n)}});
     [0,4000,15000,40000].forEach(ms=>setTimeout(lerVisitas,ms));
     // notas anônimas: cada nota vira um acesso a /nota/<crônica>/<0-5>; um voto por crônica neste navegador
     try{mine=JSON.parse(localStorage.getItem("notasPublicas")||"{}")||{}}catch(e){mine={}}
-    const base=location.pathname.replace(/\/[^\/]*$/,"/");
+    const base=PREF+"/";
     const caminho=(pid,n)=>base+"nota/"+pid+"/"+n;
     canVote=true;
     votoPublico=(pid,n)=>{
